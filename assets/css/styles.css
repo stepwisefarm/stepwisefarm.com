@@ -19,12 +19,13 @@
   --gold: #ffcc00;
 
   /* Type: 1.25 scale from a 20px body. */
+  --small: 1.125rem;
   --body: 1.25rem;
   --lead: min(1.5625rem, 10.2vw);
   --title: clamp(1.5625rem, 1.3rem + 1vw, 1.9375rem);
   --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem));
   --name: max(1.9375rem, min(10.2vw, 1.69rem + 3.3vw, 4.75rem)); /* "Naughty New Yorker" fits on one line; the rem floor grows with the visitor's text size */
-  --email: clamp(1.25rem, 7.2vw, 3.0625rem);
+  --email: min(7.6vw, var(--large)); /* the address stays on one line at every width */
   --headline: min(19vw, 2.6rem + 6vw, 5.9375rem);
 
   /* Space: 8px steps. */
@@ -58,7 +59,7 @@ h1, h2, h3, h4 { font-weight: 400; line-height: 1.1; text-wrap: balance; }
 h2 { font-size: var(--title); }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
-figcaption { margin-top: 1rem; color: var(--quiet); }
+figcaption { margin-top: 1rem; font-size: min(var(--body), 10.2vw); color: var(--quiet); }
 .whole { display: inline-block; } /* never splits across lines, e.g. a name and its DVM */
 
 a {
@@ -123,9 +124,12 @@ nav a:hover { text-decoration-color: var(--accent); }
 .roll p + p, .roll .record { max-width: 26em; font-size: var(--body); line-height: 1.5; color: var(--on-field-quiet); text-wrap: pretty; }
 .roll p + p { margin-top: 0.5rem; }
 .prose p, .opening p { text-wrap: pretty; }
-.mares-title { margin-top: var(--section); font-size: var(--title); }
+.tier { margin-top: calc(var(--section) * 0.75); font-size: var(--title); }
 .mares { gap: 2rem; margin-top: 2rem; }
 .mares h4 { font-size: var(--large); }
+.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.more h4 { font-size: var(--lead); line-height: 1.2; }
+.more p { max-width: 26em; font-size: var(--small); line-height: 1.4; color: var(--on-field-quiet); text-wrap: pretty; }
 
 /* Story */
 .story { padding-top: var(--section); }
@@ -135,13 +139,16 @@ nav a:hover { text-decoration-color: var(--accent); }
 .quote { margin-top: 3rem; }
 .story blockquote { font-size: var(--large); line-height: 1.2; }
 .story blockquote p { text-indent: -0.42em; text-wrap: balance; } /* opening quote hangs in the margin */
-.prose { margin-top: 2.5rem; max-width: 30em; }
+.foal { margin-top: 3rem; }
+.prose { margin-top: 2rem; max-width: 30em; }
 .prose p + p { margin-top: 1rem; }
 
 /* Now */
 .now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: var(--section); }
-.now p { margin-top: 1rem; font-size: var(--large); line-height: 1.2; }
-.now ul { margin-top: 2rem; font-size: var(--title); line-height: 1.5; }
+.now h2 + p { margin-top: 1rem; font-size: var(--large); line-height: 1.2; }
+.now ul { display: grid; gap: 1.5rem; }
+.now h3 { font-size: var(--title); }
+.now li p { margin-top: 0.25rem; max-width: 26em; text-wrap: pretty; }
 
 /* Contact */
 .contact {
@@ -154,7 +161,10 @@ nav a:hover { text-decoration-color: var(--accent); }
 }
 .contact p { margin-top: 1rem; }
 .contact a { display: block; width: fit-content; padding-block: 0.5rem; }
-.contact .email { margin-top: 0.25rem; font-size: var(--email); line-height: 1.2; color: var(--accent); overflow-wrap: anywhere; }
+.contact .email { margin-top: 0.25rem; font-size: var(--email); line-height: 1.2; color: var(--accent); cursor: pointer; }
+.email:not([role]) { color: inherit; text-decoration: none; cursor: text; } /* scripts off: plain text to read, not a dead link */
+.at::before { content: "@"; content: "@" / ""; }
+.at > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
 .contact img { width: 12rem; }
 
 @media (max-width: 39.99em) {
@@ -165,13 +175,14 @@ nav a:hover { text-decoration-color: var(--accent); }
 }
 
 @media (min-width: 40em) {
-  .pair, .now { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .now { gap: 1.5rem; align-items: end; }
+  .pair, .now, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more { row-gap: 2rem; }
+  .foal { width: 24rem; }
 }
 
 @media (min-width: 64em) {
   /* One shared grid, so the right-hand column lines up down the page. */
-  .opening, .roll li, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .opening, .roll li, .more, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
   .opening, .roll li { align-items: baseline; }
   .opening picture, .story h2, .photos { grid-column: 1 / -1; }
 
@@ -181,8 +192,9 @@ nav a:hover { text-decoration-color: var(--accent); }
   .roll li p { grid-column: 2; }
   .roll li > :first-child + p { margin-top: 0; }
 
-  .quote, .prose { margin-top: 4rem; }
-  .now img { width: 30rem; }
+  .quote { grid-column: 1 / -1; margin-top: 4rem; }
+  .foal { width: 30rem; margin-top: 4rem; }
+  .prose { grid-column: 2; align-self: end; }
 }
 
 @media (min-width: 80em) {

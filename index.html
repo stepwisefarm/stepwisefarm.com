@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/goudy-bookletter-1911.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/email.js" defer></script>
 </head>
 <body>
 
@@ -52,7 +53,7 @@
       <p>New York Thoroughbreds, bred by <span class="whole">Bill Wilmot, DVM,</span> and <span class="whole">Joan Taylor, DVM.</span></p>
     </section>
 
-    <!-- HORSES: one <li> per horse. The first <p> is the title or best result, the second is the record. -->
+    <!-- HORSES: the five champions, one <li> per horse. The first <p> is the title or best result, the second is the record. -->
     <section class="horses" id="horses">
       <div class="wrap">
         <h2>Five <span class="whole">New York-bred</span> champions, tracing to two&nbsp;mares.</h2>
@@ -60,22 +61,22 @@
           <li>
             <h3>Incurable Optimist</h3>
             <p>New York-bred Horse of the Year, 1998</p>
-            <p>Won the Grade 3 Pilgrim and Generous. Leading sire in Argentina, 2008.</p>
+            <p>Won the Grade&nbsp;3 Pilgrim and Generous. Leading sire in Argentina, 2008.</p>
           </li>
           <li>
             <h3>Naughty New Yorker</h3>
             <p>New York-bred Horse of the Year, 2007</p>
-            <p>Won the Grade 3 Red Smith in 2006. Earned $1,089,884 and retired to Old Friends at Cabin Creek.</p>
+            <p>Won the Grade&nbsp;3 Red Smith in 2006. Earned $1,089,884 and retired to Old Friends at Cabin Creek.</p>
           </li>
           <li>
             <h3>Holiday Disguise</h3>
             <p>New York-bred champion female sprinter and older dirt female, 2018</p>
-            <p>Won the Grade 3 Distaff. Earned $662,774.</p>
+            <p>Won the Grade&nbsp;3 Distaff. Earned $662,774.</p>
           </li>
           <li>
             <h3>Midnight Disguise</h3>
             <p>New York-bred champion 3-year-old filly, 2018</p>
-            <p>Won the Busanda and the Busher for Bill and Joan, who bred and raced her.</p>
+            <p>Won the Busanda, the Busher and the Bouwerie for the family that bred her.</p>
           </li>
           <li>
             <h3>Twisted Tom</h3>
@@ -83,16 +84,62 @@
             <p>Won five stakes that year and ran sixth in the Belmont Stakes. Earned $939,135.</p>
           </li>
         </ul>
-        <h3 class="mares-title">The two mares</h3>
+        <h3 class="tier">The two mares</h3>
         <ul class="roll mares">
           <li>
             <h4>Naughty Natisha</h4>
             <p>New York Broodmare of the Year, 2007</p>
-            <p>Dam of Naughty New Yorker. Granddam of Holiday Disguise and Midnight Disguise.</p>
+            <p>Dam of Naughty New Yorker and of Thin Disguise, a winner and the dam of Holiday Disguise and Midnight Disguise.</p>
           </li>
           <li>
             <h4>Miss Turlington</h4>
             <p class="record">Dam of Incurable Optimist. Granddam of Twisted Tom.</p>
+          </li>
+        </ul>
+
+        <!-- MORE HORSES: to add one, copy a whole <li>...</li> and change the name and the line under it.
+             If Stepwise co-bred or only raced the horse, say so in that line. -->
+        <h3 class="tier">More Stepwise horses</h3>
+        <ul class="more">
+          <li>
+            <h4>Time’s Mistress</h4>
+            <p>Won the Grade&nbsp;3 Miss Preakness, 2007.</p>
+          </li>
+          <li>
+            <h4>Forest Caraway</h4>
+            <p>Second in the Grade&nbsp;1 Del Mar Debutante, 2020. A&nbsp;daughter of Thin Disguise, <span class="whole">co-bred</span> with partners.</p>
+          </li>
+          <li>
+            <h4>Pupil</h4>
+            <p>Won the Maryland Racing Media Handicap. Second in the Grade&nbsp;2 Cotillion, 2002. A&nbsp;daughter of Naughty Natisha.</p>
+          </li>
+          <li>
+            <h4>Platinum Blonde</h4>
+            <p>Won the Natalma, 1995. Raced by Stepwise and partners.</p>
+          </li>
+          <li>
+            <h4>Background Artist</h4>
+            <p>Won the New York Breeders’ Futurity, 1993. Raced by Stepwise.</p>
+          </li>
+          <li>
+            <h4>Unavenged</h4>
+            <p>Won five races in Japan and earned $861,747. A&nbsp;daughter of Naughty Natisha.</p>
+          </li>
+          <li>
+            <h4>Most Happy Fella</h4>
+            <p>Won nine races and earned $432,791.</p>
+          </li>
+          <li>
+            <h4>American Creed</h4>
+            <p>Won eight races and earned $298,909. A&nbsp;son of Thin Disguise.</p>
+          </li>
+          <li>
+            <h4>Feisty Step</h4>
+            <p>Third in the Grade&nbsp;2 Demoiselle. A&nbsp;daughter of Miss Turlington.</p>
+          </li>
+          <li>
+            <h4>Deceived</h4>
+            <p>Won at 2 and 3. Third in the Mike Lee and the Damon Runyon. A&nbsp;son of Naughty Natisha.</p>
           </li>
         </ul>
       </div>
@@ -115,31 +162,40 @@
         <blockquote><p>“The horse business is a challenging business, so you want to step wisely in it.”</p></blockquote>
         <figcaption><span class="whole">Joan Taylor, DVM,</span> on the name</figcaption>
       </figure>
+      <img class="foal" src="assets/img/mare-and-foal-768.webp" width="768" height="768" loading="lazy"
+        srcset="assets/img/mare-and-foal-480.webp 480w, assets/img/mare-and-foal-768.webp 768w" sizes="(min-width: 64em) 30rem, (min-width: 40em) 46vw, 90vw"
+        alt="A dark mare bends her head to a newborn foal lying in straw.">
       <div class="prose">
         <p>Bill trained Gold and Myrrh to win the 1975 Met Mile. He met Joan, now his wife, at Tufts vet school.</p>
         <p>They bought 200 acres in 1981, while still in vet school. By 2017, about 150 foals had been delivered at the farm.</p>
       </div>
     </section>
 
-    <!-- NOW: to list the current horses, add this after the <p>, one <li> per horse:
-         <ul><li>Name</li><li>Name</li></ul> -->
+    <!-- NOW: the horses Stepwise owns today. To add one, copy a whole <li>...</li> and change the name and the line under it. -->
     <section class="now wrap" id="now">
-      <img src="assets/img/mare-and-foal-768.webp" width="768" height="768" loading="lazy"
-        srcset="assets/img/mare-and-foal-480.webp 480w, assets/img/mare-and-foal-768.webp 768w" sizes="(min-width: 64em) 30rem, (min-width: 40em) 46vw, 90vw"
-        alt="A dark mare bends her head to a newborn foal lying in straw.">
       <div>
         <h2>Now</h2>
         <p>Stepwise still breeds Thoroughbreds.</p>
       </div>
+      <ul>
+        <li>
+          <h3>Midnight Disguise</h3>
+          <p>Still owned by Stepwise, now as a broodmare.</p>
+        </li>
+        <li>
+          <h3>Thin Disguise</h3>
+          <p>Still owned in partnership. Dam of Midnight Disguise and Holiday Disguise.</p>
+        </li>
+      </ul>
     </section>
 
     <section class="contact wrap" id="contact">
       <div>
         <h2>Contact</h2>
         <p>Write to Bill and Joan.</p>
-        <!-- EMAIL: put the real address in both places on the next line. In the second, type <wbr> right after the @,
-             so a long address can only wrap there: <a class="email" href="mailto:name@example.com">name@<wbr>example.com</a> -->
-        <a class="email" href="mailto:EMAIL-NEEDED">EMAIL-NEEDED</a>
+        <!-- EMAIL: the address is split around "at" to keep it from spam robots; assets/js/email.js joins it for people.
+             To change it, edit the words on either side of the <span>. Never type a whole address anywhere in this repo. -->
+        <a class="email">stepwisefarm<span class="at"><span> at </span></span>gmail.com</a>
         <a href="https://www.instagram.com/stepwisefarm/">Instagram</a>
       </div>
       <img src="assets/img/silks.svg" width="90" height="84" loading="lazy" alt="Stepwise racing silks: purple with three gold dots, gold sleeves banded in purple, and a gold cap.">
