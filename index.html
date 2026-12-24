@@ -1,40 +1,135 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stepwise Farm - Thoroughbred Racing</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepwise Farm: New York Thoroughbreds</title>
+  <meta name="description" content="Bill Wilmot and Joan Taylor bred Incurable Optimist, Naughty New Yorker, Holiday Disguise, Midnight Disguise and Twisted Tom.">
+  <link rel="canonical" href="https://www.stepwisefarm.com/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#150e1a" media="(prefers-color-scheme: dark)">
 
-	  <link href="https://fonts.googleapis.com/css?family=Droid+Serif|Goudy+Bookletter+1911" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-	  <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
-    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stepwise Farm">
+  <meta property="og:title" content="Stepwise Farm: New York Thoroughbreds">
+  <meta property="og:description" content="Bred by Bill Wilmot and Joan Taylor.">
+  <meta property="og:url" content="https://www.stepwisefarm.com/">
+  <meta property="og:image" content="https://www.stepwisefarm.com/assets/img/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two horses walking through a sunlit paddock, with the Stepwise Farm nameplate.">
+  <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/goudy-bookletter-1911.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-
 <body>
 
-	<header>
-    <div class="splashcenter">
-      <h5></h5>
-    </div>
-	</header>
+  <header class="top wrap">
+    <svg class="nameplate" viewBox="0 0 150 72" role="img" aria-label="Stepwise Farm"><use href="assets/img/nameplate.svg#plate"/></svg>
+    <nav aria-label="Sections">
+      <a href="#horses">Horses</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-	<section class="splash">
-		<div class="background-image"></div>
-    <div class="splashnav">
-		<h1><a href="horses.html">meet the ladies</a></h1>
-    <h1><a href="news.html">see who's running</a></h1>
-    <h1><a href="about.html">learn about us</a></h1>
-    <h1><a href="contact.html">get in touch</a></h1>
-    <h1><a href="https://www.instagram.com/stepwisefarm/" target="_blank"><i class="fa fa-instagram"></i></a></h1>
-    <h1><a href="https://www.twitter.com/stepwisefarm/" target="_blank"><i class="fa fa-twitter"></i></a></h1>
-    </div>
-	</section>
+  <main>
 
+    <section class="opening wrap">
+      <picture>
+        <source media="(max-width: 39.99em)" width="834" height="834"
+          srcset="assets/img/paddock-square-480.webp 480w, assets/img/paddock-square-640.webp 640w, assets/img/paddock-square-834.webp 834w" sizes="100vw">
+        <img src="assets/img/paddock-wide-1280.webp" width="1280" height="720" fetchpriority="high"
+          srcset="assets/img/paddock-wide-960.webp 960w, assets/img/paddock-wide-1280.webp 1280w" sizes="(min-width: 80em) 75rem, 95vw"
+          alt="Two horses walk toward the camera through a paddock, low sun behind them.">
+      </picture>
+      <h1>Step wisely.</h1>
+      <p>New York Thoroughbreds, bred by Bill Wilmot and Joan Taylor.</p>
+    </section>
+
+    <!-- HORSES: one <li> per horse. The first <p> is the title or best result, the second is the record. -->
+    <section class="horses" id="horses">
+      <div class="wrap">
+        <h2>Horses</h2>
+        <ul class="roll">
+          <li>
+            <h3>Incurable Optimist</h3>
+            <p>New York-bred Horse of the Year, 1998</p>
+            <p>Won the Grade 3 Pilgrim and Generous. Leading sire in Argentina, 2008.</p>
+          </li>
+          <li>
+            <h3>Naughty New Yorker</h3>
+            <p>New York-bred Horse of the Year, 2007</p>
+            <p>Won the Grade 3 Red Smith in 2006. Earned $1,089,884 and retired to Old Friends at Cabin Creek.</p>
+          </li>
+          <li>
+            <h3>Holiday Disguise</h3>
+            <p>New York-bred champion older dirt female and female sprinter, 2018</p>
+            <p>Won the Grade 3 Distaff. Earned $662,774.</p>
+          </li>
+          <li>
+            <h3>Midnight Disguise</h3>
+            <p>New York-bred champion 3-year-old filly, 2018</p>
+            <p>Won the Busanda and the Busher for Bill and Joan, who bred and raced her.</p>
+          </li>
+          <li>
+            <h3>Twisted Tom</h3>
+            <p>Sixth in the Belmont Stakes, 2017</p>
+          </li>
+        </ul>
+        <p class="family">Three of the five are family. Naughty Natisha, the 2007 New York Broodmare of the Year, is the dam of Naughty New Yorker and the granddam of Holiday Disguise and Midnight Disguise.</p>
+      </div>
+    </section>
+
+    <section class="story wrap" id="story">
+      <h2>Story</h2>
+      <div class="pair">
+        <img src="assets/img/past-1200.webp" width="1200" height="900" loading="lazy"
+          srcset="assets/img/past-480.webp 480w, assets/img/past-800.webp 800w, assets/img/past-1200.webp 1200w" sizes="(min-width: 80em) 36.5rem, (min-width: 40em) 46vw, 90vw"
+          alt="Bill and Joan smile across a lunch table, both dark-haired. Bill has a racing paper open; Joan holds up a program.">
+        <img src="assets/img/present-1200.webp" width="1200" height="900" loading="lazy"
+          srcset="assets/img/present-480.webp 480w, assets/img/present-800.webp 800w, assets/img/present-1200.webp 1200w" sizes="(min-width: 80em) 36.5rem, (min-width: 40em) 46vw, 90vw"
+          alt="Bill and Joan years later, gray-haired, his arm around her shoulders under a striped tent. Joan raises a glass of wine.">
+      </div>
+      <figure>
+        <blockquote><p>“The horse business is a challenging business, so you want to step wisely in it.”</p></blockquote>
+        <figcaption>Joan Taylor, on the name</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Bill trained Gold and Myrrh to win the 1975 Met Mile. He met Joan, now his wife, at Tufts vet school.</p>
+        <p>The two veterinarians bought 200 acres and bred Thoroughbreds there. By 2017, about 150 foals had been born.</p>
+      </div>
+    </section>
+
+    <!-- NOW: to list the current horses, add this after the <p>, one <li> per horse:
+         <ul><li>Name</li><li>Name</li></ul> -->
+    <section class="now wrap" id="now">
+      <img src="assets/img/mare-and-foal-768.webp" width="768" height="768" loading="lazy"
+        srcset="assets/img/mare-and-foal-480.webp 480w, assets/img/mare-and-foal-768.webp 768w" sizes="(min-width: 40em) 24rem, 90vw"
+        alt="A dark mare bends her head to a newborn foal lying in straw.">
+      <div>
+        <h2>Now</h2>
+        <p>Stepwise still breeds Thoroughbreds.</p>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <div>
+        <h2>Contact</h2>
+        <p>Write to Bill and Joan.</p>
+        <!-- EMAIL: put the real address in both places on the next line. -->
+        <a class="email" href="mailto:EMAIL-NEEDED">EMAIL-NEEDED</a>
+        <a href="https://www.instagram.com/stepwisefarm/">Instagram</a>
+      </div>
+      <img src="assets/img/silks.svg" width="90" height="84" loading="lazy" alt="Stepwise racing silks: purple with three gold dots, gold sleeves banded in purple, and a gold cap.">
+    </section>
+
+  </main>
 
 </body>
-
 </html>
