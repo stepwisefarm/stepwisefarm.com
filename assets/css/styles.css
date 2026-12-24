@@ -20,10 +20,11 @@
 
   /* Type: 1.25 scale from a 20px body. */
   --body: 1.25rem;
-  --lead: 1.5625rem;
+  --lead: min(1.5625rem, 10.2vw);
   --title: clamp(1.5625rem, 1.3rem + 1vw, 1.9375rem);
-  --large: clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem);
-  --name: min(10.2vw, 1.69rem + 3.3vw, 4.75rem); /* fits "Naughty New Yorker" on one line at every width */
+  --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem));
+  --name: max(1.9375rem, min(10.2vw, 1.69rem + 3.3vw, 4.75rem)); /* "Naughty New Yorker" fits on one line; the rem floor grows with the visitor's text size */
+  --email: clamp(1.25rem, 7.2vw, 3.0625rem);
   --headline: min(19vw, 2.6rem + 6vw, 5.9375rem);
 
   /* Space: 8px steps. */
@@ -42,20 +43,23 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+body, h1, h2, h3, h4, p, ul, figure, blockquote { margin: 0; padding: 0; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   background: var(--ground);
   color: var(--ink);
+  overflow-wrap: break-word;
   font: 400 var(--body)/1.5 "Goudy Bookletter 1911", "Goudy Old Style", Georgia, serif;
 }
 
-h1, h2, h3 { font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1, h2, h3, h4 { font-weight: 400; line-height: 1.1; text-wrap: balance; }
 h2 { font-size: var(--title); }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
+figcaption { margin-top: 1rem; color: var(--quiet); }
+.whole { display: inline-block; } /* never splits across lines, e.g. a name and its DVM */
 
 a {
   color: inherit;
@@ -93,9 +97,11 @@ nav a {
 nav a:hover { text-decoration-color: var(--accent); }
 
 /* Opening */
+.opening { --below: 21.5rem; }
 .opening img {
   width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: max(16rem, 100svh - var(--below)); /* leaves room for the headline and names on the first screen */
   object-fit: cover;
   object-position: 50% 10%;
 }
@@ -111,26 +117,29 @@ nav a:hover { text-decoration-color: var(--accent); }
 }
 .horses :focus-visible { outline-color: var(--gold); }
 .roll { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 5vw, 4rem); }
+.horses h2 { font-size: var(--large); max-width: 17em; }
 .roll h3 { font-size: var(--name); line-height: 1; }
-.roll p { max-width: 26em; }
-.roll h3 + p { margin-top: 0.75rem; font-size: var(--lead); line-height: 1.3; color: var(--gold); text-wrap: balance; }
-.roll p + p, .prose p, .opening p { text-wrap: pretty; }
-.roll p + p { margin-top: 0.5rem; color: var(--on-field-quiet); }
-.family { max-width: 30em; margin-top: var(--section); font-size: var(--lead); line-height: 1.4; }
+.roll p { margin-top: 0.75rem; font-size: var(--lead); line-height: 1.3; color: var(--gold); text-wrap: balance; }
+.roll p + p, .roll .record { max-width: 26em; font-size: var(--body); line-height: 1.5; color: var(--on-field-quiet); text-wrap: pretty; }
+.roll p + p { margin-top: 0.5rem; }
+.prose p, .opening p { text-wrap: pretty; }
+.mares-title { margin-top: var(--section); font-size: var(--title); }
+.mares { gap: 2rem; margin-top: 2rem; }
+.mares h4 { font-size: var(--large); }
 
 /* Story */
 .story { padding-top: var(--section); }
-.pair { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.pair { display: grid; gap: 1.5rem; }
 .pair img { width: 100%; }
-.story figure { margin-top: 3rem; }
+.photos { margin-top: 2rem; }
+.quote { margin-top: 3rem; }
 .story blockquote { font-size: var(--large); line-height: 1.2; }
 .story blockquote p { text-indent: -0.42em; text-wrap: balance; } /* opening quote hangs in the margin */
-.story figcaption { margin-top: 1rem; color: var(--quiet); }
 .prose { margin-top: 2.5rem; max-width: 30em; }
 .prose p + p { margin-top: 1rem; }
 
 /* Now */
-.now { display: grid; gap: 2rem; padding-top: var(--section); }
+.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: var(--section); }
 .now p { margin-top: 1rem; font-size: var(--large); line-height: 1.2; }
 .now ul { margin-top: 2rem; font-size: var(--title); line-height: 1.5; }
 
@@ -145,37 +154,39 @@ nav a:hover { text-decoration-color: var(--accent); }
 }
 .contact p { margin-top: 1rem; }
 .contact a { display: block; width: fit-content; padding-block: 0.5rem; }
-.contact .email { margin-top: 0.25rem; font-size: var(--large); line-height: 1.2; color: var(--accent); overflow-wrap: anywhere; }
+.contact .email { margin-top: 0.25rem; font-size: var(--email); line-height: 1.2; color: var(--accent); overflow-wrap: anywhere; }
 .contact img { width: 12rem; }
 
 @media (max-width: 39.99em) {
   .top { flex-direction: column; }
+  .opening { --below: 25.5rem; }
   .opening picture { display: block; margin-inline: calc(-1 * var(--gutter)); }
-  .opening img { aspect-ratio: 1; object-position: 50% 50%; }
+  .opening img { aspect-ratio: 1; max-height: max(14rem, 100svh - var(--below)); object-position: 50% 30%; }
 }
 
 @media (min-width: 40em) {
-  .pair { grid-template-columns: 1fr 1fr; }
-  .now { grid-template-columns: 24rem 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .pair, .now { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .now { gap: 1.5rem; align-items: end; }
 }
 
 @media (min-width: 64em) {
-  /* One shared grid, so the right-hand text lines up down the page. */
-  .opening, .roll li, .story { display: grid; grid-template-columns: 7fr 5fr; column-gap: 2rem; }
+  /* One shared grid, so the right-hand column lines up down the page. */
+  .opening, .roll li, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
   .opening, .roll li { align-items: baseline; }
-  .opening picture, .story h2, .pair { grid-column: 1 / -1; }
+  .opening picture, .story h2, .photos { grid-column: 1 / -1; }
 
-  .opening img { aspect-ratio: 12 / 5; }
+  .opening { --below: 21rem; }
   .opening p { margin-top: 0; }
 
   .roll li p { grid-column: 2; }
-  .roll h3 + p { margin-top: 0; }
+  .roll li > :first-child + p { margin-top: 0; }
 
-  .story figure, .prose { margin-top: 4rem; }
+  .quote, .prose { margin-top: 4rem; }
+  .now img { width: 30rem; }
 }
 
-@media (min-width: 64em) and (min-height: 60em) {
-  .opening img { aspect-ratio: 16 / 9; }
+@media (min-width: 80em) {
+  .opening { --below: 19rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
