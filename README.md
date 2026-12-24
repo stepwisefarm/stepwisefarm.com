@@ -10,6 +10,6 @@ The Stepwise Farm website: one page (`index.html`) and one stylesheet (`assets/c
 
 **Edit the horses:** in `index.html`, find `HORSES` for the five champions, `MORE HORSES` for the list below them, and `NOW` for the horses Stepwise owns today. To add a horse to either list, copy one whole `<li>` block and change its name and the line under it. If Stepwise co-bred or only raced the horse, say so in that line.
 
-**Edit the email:** in `index.html`, find `EMAIL`. The address is split around the word "at" to hide it from spam robots, and `assets/js/email.js` joins it when a visitor uses it. Change the words on either side of the `<span>` and nothing else. This repo is public, so never type a whole address in any file, commit message or pull request.
+**Edit the email:** the address is kept in two halves to hide it from spam robots, and `assets/js/email.js` joins them when a visitor uses it. Find `EMAIL` in `index.html` for the part before the @, and `EMAIL` in `assets/css/styles.css` for the rest, which stays in separate quoted pieces. This repo is public, so never type a whole address in any file, commit message or pull request.
 
 The typeface is Goudy Bookletter 1911, by Barry Schwartz, under the SIL Open Font License (`assets/fonts/OFL.txt`).

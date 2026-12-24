@@ -1,17 +1,18 @@
-// The page shows the email address split around "at", so spam robots never see it whole.
+// Spam robots never see the whole email address: the page holds the first half and styles.css holds the rest.
 // When a person points at, touches, tabs to or starts selecting the address, this joins it and makes it a real email link.
 (() => {
   const link = document.querySelector('.email');
-  const at = link.querySelector('.at');
+  const rest = link.querySelector('.rest');
 
   link.setAttribute('role', 'link');
-  link.setAttribute('aria-label', 'Email ' + link.textContent.trim());
   link.tabIndex = 0;
 
   const join = () => {
     if (link.href) return;
-    at.textContent = '@';
-    at.className = '';
+    const ending = getComputedStyle(rest, '::before').content.replace(/["'\s]/g, '');
+    if (!ending.startsWith('@')) return; // the stylesheet didn't load
+    rest.textContent = ending;
+    rest.className = '';
     link.href = 'mailto:' + link.textContent.trim();
   };
 
@@ -28,6 +29,6 @@
     if (link.href) return;
     event.preventDefault();
     join();
-    location.href = link.href;
+    if (link.href) location.href = link.href;
   });
 })();

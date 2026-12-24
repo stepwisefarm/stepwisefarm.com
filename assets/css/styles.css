@@ -163,8 +163,7 @@ nav a:hover { text-decoration-color: var(--accent); }
 .contact a { display: block; width: fit-content; padding-block: 0.5rem; }
 .contact .email { margin-top: 0.25rem; font-size: var(--email); line-height: 1.2; color: var(--accent); cursor: pointer; }
 .email:not([role]) { color: inherit; text-decoration: none; cursor: text; } /* scripts off: plain text to read, not a dead link */
-.at::before { content: "@"; content: "@" / ""; }
-.at > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+.rest::before { content: "@" "gmail" ".com"; } /* EMAIL: the second half of the address, in separate pieces so robots don't find it */
 .contact img { width: 12rem; }
 
 @media (max-width: 39.99em) {
