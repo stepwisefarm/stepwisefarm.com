@@ -21,6 +21,12 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 - **Badges:** gold for a champion, `<p class="badge champion">New York-bred champion 3-year-old filly, 2018</p>`, always with "New York" in it. Then one stakes badge, the horse's best: `<p class="badge graded">Graded stakes winner</p>`, `<p class="badge">Stakes winner</p>`, `<p class="badge graded placed">Graded stakes placed</p>` or `<p class="badge placed">Stakes placed</p>`. Leave out any that don't apply.
 - **Equibase link:** at the end of the money line (for a mare, after her winners). Change both the address and the horse's name inside it, which screen readers read out. In the address, write `&` as `&amp;`. Leave the link out if there isn't one.
 
+**Change a photo:** each one is saved in `assets/img` in two or three widths, as WebP without its hidden data (place, date, camera). Change every width together, then the alt text and the caption.
+
+- Name a horse in a caption or alt text only when someone who knows has confirmed it. Notes in `index.html` mark the photos nobody has confirmed.
+- A photo credit goes at the end of the caption: `Photo: Chelsea Durand.`
+- Phones leave out the second photo at the end of the horses, to keep the page short.
+
 **Add an article:** in `index.html`, find `NEWS`. Copy a whole `<li>` block and change the address, the headline, and the source and year under it. Newest first, headlines in sentence case.
 
 **The floating menu:** the stylesheet keeps the links on screen as the page scrolls. `assets/js/nav.js` only adds their frame and the small logo.
