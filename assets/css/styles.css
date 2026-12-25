@@ -219,6 +219,7 @@ nav a:hover { text-decoration-color: var(--accent); }
   .prose p:nth-child(n + 3) { margin-top: 2rem; }
   .foal { grid-area: 4 / 1 / span 2; margin-top: 3rem; height: 0; min-height: calc(100% - 3rem); object-fit: cover; object-position: 50% 40%; }
   .now ul { margin-top: 2rem; }
+  .contact a { font-size: min(4.4vw, var(--title)); } /* the address stays inside its column */
 }
 
 @media (min-width: 64em) {
@@ -232,7 +233,7 @@ nav a:hover { text-decoration-color: var(--accent); }
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
   }
-  .now li:first-child h3::before { margin-bottom: -0.191em; } /* the same sum at this line height; Safari borrows the paragraph's line height here */
+  .now li:first-child h3:first-child::before { margin-bottom: -0.191em; } /* the same sum at this line height; Safari borrows the paragraph's line height here. The second :first-child lets it outrank the list above. */
 
   .opening img { --names: 19rem; --champions: 27.5rem; max-height: max(16rem, min(26rem, 100svh - var(--names)), 100svh - var(--champions)); }
   .opening h1, .opening p { margin-top: 2.75rem; }
