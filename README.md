@@ -21,6 +21,10 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 - **Badges:** gold for a champion, `<p class="badge champion">New York-bred champion 3-year-old filly, 2018</p>`, always with "New York" in it. Then one stakes badge, the horse's best: `<p class="badge graded">Graded stakes winner</p>`, `<p class="badge">Stakes winner</p>`, `<p class="badge graded placed">Graded stakes placed</p>` or `<p class="badge placed">Stakes placed</p>`. Leave out any that don't apply.
 - **Equibase link:** at the end of the money line (for a mare, after her winners). Change both the address and the horse's name inside it, which screen readers read out. In the address, write `&` as `&amp;`. Leave the link out if there isn't one.
 
+**Link to another site:** add `target="_blank" aria-describedby="new-tab"` to the link. It then opens in a new tab, gets its arrow from the stylesheet, and screen readers say so. Links within the page and the email link stay plain.
+
+**Change a quote:** in `index.html`, find `class="quote"`. The words alone go in the `blockquote`, exactly as printed. The line under it says who said them and about what, then links the source and year. The one on the farm's name is larger (`quote motto`).
+
 **Change a photo:** each one is saved in `assets/img` in two or three widths, as WebP without its hidden data (place, date, camera). Change every width together, then the alt text and the caption.
 
 - Name a horse in a caption or alt text only when someone who knows has confirmed it. Notes in `index.html` mark the photos nobody has confirmed.
@@ -36,4 +40,4 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 
 **Edit the email:** the address is kept in two halves to hide it from spam robots, and `assets/js/email.js` joins them when a visitor uses it. Find `EMAIL` in `index.html` for the part before the @, and `EMAIL` in `assets/css/styles.css` for the rest, which stays in separate quoted pieces. This repo is public, so never type a whole address in any file, commit message or pull request.
 
-The typeface is Goudy Bookletter 1911, by Barry Schwartz, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+The typeface is Goudy Bookletter 1911, by Barry Schwartz, under the SIL Open Font License (`assets/fonts/OFL.txt`). The arrow is from Lucide; its license is inside `assets/img/arrow-up-right.svg`.

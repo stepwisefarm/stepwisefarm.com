@@ -36,11 +36,12 @@
   --on-field-quiet: #e6d6ef;
   --gold: #ffcc00;
 
-  /* Type: six sizes, on a 1.25 scale from a 20px body. */
+  /* Type: six sizes, on a 1.25 scale from a 20px body, and a smaller one for captions. */
+  --small: min(1.0625rem, 8.7vw); /* captions, quote sources and photo credits */
   --body: 1.25rem;
   --lead: min(1.5625rem, 10.2vw); /* horses' names, and leading lines */
   --title: min(1.9375rem, 12.5vw); /* section headings and the contact links */
-  --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem)); /* the quote */
+  --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem)); /* the quote on the name */
   --name: max(1.9375rem, min(10.2vw, 1.69rem + 3.3vw, 4.75rem)); /* "Naughty New Yorker" fits on one line; the rem floor grows with the visitor's text size */
   --headline: min(19vw, 2.6rem + 6vw, 5.9375rem);
 
@@ -79,7 +80,8 @@ h3 { font-size: var(--lead); }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 li > p { margin-top: var(--under); max-width: 34em; text-wrap: pretty; }
-figcaption { margin-top: 1rem; font-size: min(var(--body), 10.2vw); color: var(--quiet); }
+figcaption, .credits { font-size: var(--small); line-height: 1.4; color: var(--quiet); text-wrap: pretty; }
+figcaption { margin-top: 0.75rem; }
 cite { font-style: normal; } /* the typeface has no italic; a title's capitals set it apart */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* for screen readers */
 .whole { display: inline-block; } /* never splits across lines, e.g. a name and its DVM */
@@ -92,7 +94,24 @@ a {
   text-underline-offset: 0.25em;
 }
 a:hover { text-decoration-thickness: 3px; }
+/* The arrow on every link that opens a new tab. The no-break space keeps it on the line of the last word.
+   The picture fills the whole box, its own margin making the gap, because Safari leaves any part it does not cover unmasked. */
+a[target="_blank"]::after {
+  content: "\a0";
+  content: "\a0" / "";
+  margin-left: -0.05em;
+  padding-right: 0.45em;
+  background: currentColor;
+  -webkit-mask: url("../img/arrow-up-right.svg") 0 0 / 100% 100%;
+  mask: url("../img/arrow-up-right.svg") 0 0 / 100% 100%;
+}
+@media (forced-colors: active) { a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; } }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Quotes: the words, then who said them and where. One size, except the one that explains the farm's name. */
+.quote blockquote { font-size: var(--lead); line-height: 1.35; }
+.quote blockquote p { text-indent: -0.42em; text-wrap: balance; } /* the opening quote mark hangs in the margin */
+.motto blockquote { font-size: var(--large); line-height: 1.2; }
 
 .wrap {
   max-width: calc(75rem + 2 * var(--gutter));
@@ -171,7 +190,8 @@ nav {
 }
 .horses :focus-visible { outline-color: var(--gold); }
 .horses p, .horses figcaption { color: var(--on-field-quiet); }
-.horses a, .prose a, .news a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
+.horses blockquote p { color: var(--on-field); }
+.horses a, .prose a, .quote a, .news a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
 
 .champions { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
 /* On a phone the photo sits beside the badges, so it never comes between a name and its facts. Wider, it leads, and the words run down beside it. */
@@ -180,9 +200,10 @@ nav {
 .champions .badges { align-content: start; }
 @container (max-width: 14.49em) { .champions li { grid-template-columns: minmax(0, 1fr); } } /* very large text: the photo takes a row of its own, so the badges keep the full width */
 .portrait { width: 5.5rem; aspect-ratio: 4 / 5; margin-top: 0.75rem; object-fit: cover; }
-.credits { margin-top: 2rem; max-width: 34em; text-wrap: pretty; }
+.credits { margin-top: 2rem; max-width: 40em; }
 .champions h3 { font-size: var(--name); line-height: 1; }
-.champions p { margin-top: var(--under); max-width: 34em; text-wrap: pretty; }
+.champions p { max-width: 34em; text-wrap: pretty; }
+.champions li > :last-child { margin-top: 0.75rem; border-left: 1px solid var(--on-field-quiet); padding-left: 0.5rem; } /* a thin rule holds the facts together: it lines up with the badges' edge, and the words with theirs */
 
 /* Five levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner.
    A placed horse gets only the left edge of the same frame: double for graded stakes, single for the rest. */
@@ -206,7 +227,6 @@ nav {
 .behind { margin-block: var(--section); }
 .behind figure { margin-top: 2.5rem; }
 .behind img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 68%; }
-.favorite { margin-top: 2.5rem; font-size: var(--lead); line-height: 1.35; text-wrap: balance; } /* closes the mares, nearer to them than the next section is */
 .mares { display: grid; gap: 2rem; margin-top: 2rem; }
 
 .more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
@@ -224,15 +244,14 @@ nav {
 .pair { display: grid; gap: 0.5rem; }
 .pair img { width: 100%; height: 100%; object-fit: cover; }
 .photos { margin-top: 2rem; }
-.quote { margin-top: 3rem; }
-.story blockquote { font-size: var(--large); line-height: 1.2; }
-.story blockquote p { text-indent: -0.42em; text-wrap: balance; } /* opening quote hangs in the margin */
+.motto { margin-top: 3rem; }
 .company { margin-top: 3rem; }
 .company img { width: 100%; }
 .prose { margin-top: 2rem; }
-.prose p { max-width: 37.5rem; text-wrap: pretty; }
-.prose p:first-child { font-size: var(--lead); line-height: 1.35; }
-.prose p + p { margin-top: 1rem; }
+.prose > p { max-width: 37.5rem; text-wrap: pretty; }
+.prose > p:first-child { font-size: var(--lead); line-height: 1.35; }
+.prose > * + * { margin-top: 1.5rem; }
+.prose > p + p { margin-top: 1rem; }
 
 /* Now */
 .now { padding-top: var(--section); }
@@ -243,10 +262,10 @@ nav {
 
 /* News */
 .news { padding-top: var(--section); }
-.news > p { margin-top: 2rem; font-size: var(--lead); line-height: 1.35; text-wrap: balance; }
+.news > .quote { margin-top: 2rem; }
 .news ul { display: grid; gap: 1.5rem; margin-top: 2rem; }
 .news h3 a { padding-block: 0.8em 0; } /* clear of the source underneath */
-.news h3 { font-size: var(--body); line-height: 1.5; } /* smaller than the line above them, which leads */
+.news h3 { font-size: var(--body); line-height: 1.5; } /* smaller than the quote above them, which leads */
 .news li p { margin-top: 0; color: var(--quiet); }
 
 /* Contact */
@@ -292,7 +311,7 @@ nav {
 
   /* Two columns, the same two everywhere. */
   .winners, .mares, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
-  .story > h2, .photos, .quote, .now > h2, .contact > h2 { grid-column: 1 / -1; }
+  .story > h2, .photos, .motto, .now > h2, .contact > h2 { grid-column: 1 / -1; }
 
   .winners figure:last-child { order: -1; } /* side by side, the two follow the list and face each other */
   .behind img { aspect-ratio: 16 / 9; }
@@ -300,9 +319,9 @@ nav {
 
   /* Bill and the horses beside the Met Mile, as tall as those words, then the last two paragraphs side by side. */
   .prose { display: contents; }
-  .prose p:nth-child(-n + 2) { grid-column: 2; }
-  .prose p:first-child { margin-top: 3rem; }
-  .prose p:nth-child(n + 3) { margin-top: 2rem; }
+  .prose > :nth-child(-n + 2) { grid-column: 2; }
+  .prose > :first-child { margin-top: 3rem; }
+  .prose > :nth-child(n + 3) { margin-top: 2rem; }
   .company { display: grid; grid-template-rows: 1fr auto; grid-area: 4 / 1 / span 2; }
   .company img { height: 0; min-height: 100%; object-fit: cover; }
   .now { grid-template-rows: auto auto 1fr; }
@@ -320,7 +339,7 @@ nav {
 
   /* Side by side, both sides hang from one line: the tops of their capitals, or a photo's top edge. Only the opening differs, above.
      This trims the space above the capitals, which grows with the type size. 0.359em comes from the font's own measurements. */
-  :is(.opening h1, .champions h3, .quote blockquote, .now > p, .contact p)::before {
+  :is(.opening h1, .champions h3, .motto blockquote, .now > p, .contact p)::before {
     content: "";
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
@@ -333,18 +352,19 @@ nav {
   .behind { grid-template-rows: auto auto 1fr; }
   .behind h2 { grid-column: 1 / -1; }
   .mares { grid-area: 2 / 2 / span 2; grid-template-columns: minmax(0, 1fr); margin-top: calc(2rem - 0.191 * var(--lead)); } /* the first name's capitals level with the photo */
-  .behind figure { grid-area: 2 / 1; margin-top: 2rem; }
+  .behind figure { margin-top: 2rem; }
+  .trophies { grid-area: 2 / 1; }
   .behind img { aspect-ratio: 1; object-position: 66% 50%; }
-  .favorite { grid-area: 3 / 1; margin-top: 2rem; }
+  .behind .quote { grid-area: 3 / 1; }
 
   /* Both photos end on one line. */
   .pair img:first-child { aspect-ratio: 8 / 5; }
   .pair img:last-child { height: 0; min-height: 100%; }
 
-  .quote { grid-column: 1; margin-top: 4rem; }
-  .prose p:nth-child(-n + 2) { grid-column: 1; }
-  .prose p:first-child { margin-top: 2.5rem; }
-  .prose p:nth-child(n + 3) { margin-top: 3rem; }
+  .motto { grid-column: 1; margin-top: 4rem; }
+  .prose > :nth-child(-n + 2) { grid-column: 1; }
+  .prose > :first-child { margin-top: 2.5rem; }
+  .prose > :nth-child(n + 3) { margin-top: 3rem; }
   .company { grid-area: 3 / 2 / span 3; margin-top: 4rem; }
 
   .contact a { font-size: min(4.9vw, var(--title)); }
@@ -358,7 +378,7 @@ nav {
 @media (min-width: 80em) {
   /* Wide enough for the trophies to take whatever height is left, so both sides end on one line. */
   .behind { grid-template-rows: auto 1fr auto; }
-  .behind figure { display: grid; grid-template-rows: 1fr auto; }
+  .trophies { display: grid; grid-template-rows: 1fr auto; }
   .behind img { aspect-ratio: auto; height: 0; min-height: 100%; object-position: 56% 50%; }
 }
 
