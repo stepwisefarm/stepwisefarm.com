@@ -25,6 +25,7 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 
 - Name a horse in a caption or alt text only when someone who knows has confirmed it. Notes in `index.html` mark the photos nobody has confirmed.
 - A photo credit goes at the end of the caption: `Photo: Chelsea Durand.`
+- The five champions' small photos are the exception to both rules: one file each, `champion-` and the horse's name, cropped 4 wide by 5 tall and saved at 288 by 360 pixels, or as near as the original allows. The page shows them 144 wide. One line under the list (find `credits`) says who took each one, and its alt text says which race or place it shows.
 - The three photos at the end of the horses show three different horses, so don't write as if one is growing up. The horse posed for its sale shows whole, with the photographer's mark.
 
 **Add an article:** in `index.html`, find `NEWS`. Copy a whole `<li>` block and change the address, the headline, and the source and year under it. Newest first, headlines in sentence case.

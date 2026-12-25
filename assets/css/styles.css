@@ -174,8 +174,14 @@ nav {
 .horses a, .prose a, .news a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
 
 .champions { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
+/* On a phone the photo sits beside the badges, so it never comes between a name and its facts. Wider, it leads, and the words run down beside it. */
+.champions li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+.champions h3, .champions li > :last-child { grid-column: 1 / -1; }
+.champions .badges { align-content: start; }
+.portrait { width: 5.5rem; aspect-ratio: 4 / 5; margin-top: 0.75rem; object-fit: cover; }
+.credits { margin-top: 2rem; max-width: 34em; text-wrap: pretty; }
 .champions h3 { font-size: var(--name); line-height: 1; }
-.champions p { margin-top: var(--under); text-wrap: pretty; }
+.champions p { margin-top: var(--under); max-width: 34em; text-wrap: pretty; }
 
 /* Five levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner.
    A placed horse gets only the left edge of the same frame: double for graded stakes, single for the rest. */
@@ -275,6 +281,10 @@ nav {
 @container (max-width: 14.49em) { .floating .links { transform: none; } }
 
 @media (min-width: 40em) {
+  .champions li { grid-template: auto auto 1fr / auto minmax(0, 1fr); column-gap: 1.5rem; }
+  .champions h3, .champions .badges, .champions li > :last-child { grid-column: 2; }
+  .portrait { grid-area: 1 / 1 / span 3; width: 9rem; margin-top: calc(0.141 * var(--name)); } /* level with the tops of the name's capitals */
+
   .raised { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
   .raised figure:last-child { grid-column: auto; }
   .raised figure:last-child img { aspect-ratio: 4 / 3; object-position: 0 50%; }
@@ -301,14 +311,15 @@ nav {
 }
 
 @media (min-width: 64em) {
-  .winners, .raised { column-gap: 2rem; }
-  .opening, .champions li, .behind, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .champions li, .winners, .raised { column-gap: 2rem; }
+  .portrait { margin-top: 0; } /* here the names are trimmed instead, below */
+  .opening, .behind, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
   .opening picture { grid-column: 1 / -1; }
   .opening h1, .opening p { align-self: last baseline; } /* the names end on the headline's baseline */
 
   /* Side by side, both sides hang from one line: the tops of their capitals, or a photo's top edge. Only the opening differs, above.
      This trims the space above the capitals, which grows with the type size. 0.359em comes from the font's own measurements. */
-  :is(.opening h1, .champions h3, .champions li > :last-child > p:first-child, .quote blockquote, .now > p, .contact p)::before {
+  :is(.opening h1, .champions h3, .quote blockquote, .now > p, .contact p)::before {
     content: "";
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
@@ -316,7 +327,6 @@ nav {
 
   .opening img { --names: 19rem; --champions: 27.5rem; max-height: max(16rem, min(26rem, 100svh - var(--names)), 100svh - var(--champions)); }
   .opening h1, .opening p { margin-top: 2.75rem; }
-  .champions li > :last-child > p:first-child { margin-top: 0; }
 
   /* The mares down one side; the trophies and Joan's words down the other. The square is as narrow as the photo goes with a plate for each horse in it. */
   .behind { grid-template-rows: auto auto 1fr; }
