@@ -30,6 +30,8 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 
 **Add an article:** in `index.html`, find `NEWS`. Copy a whole `<li>` block and change the address, the headline, and the source and year under it. Newest first, headlines in sentence case.
 
+**Change what search results and shared links show:** at the top of `index.html`. Keep the title under 60 characters and the description under 160. The title is there twice (`title` and `og:title`), so change both. The picture is `assets/img/link-preview.jpg`, 1200 by 630.
+
 **The floating menu:** the stylesheet keeps the links on screen as the page scrolls. `assets/js/nav.js` only adds their frame and the small logo.
 
 **Edit the email:** the address is kept in two halves to hide it from spam robots, and `assets/js/email.js` joins them when a visitor uses it. Find `EMAIL` in `index.html` for the part before the @, and `EMAIL` in `assets/css/styles.css` for the rest, which stays in separate quoted pieces. This repo is public, so never type a whole address in any file, commit message or pull request.
