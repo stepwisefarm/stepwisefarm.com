@@ -196,14 +196,13 @@ nav {
 .champions { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
 /* On a phone the photo sits beside the badges, so it never comes between a name and its facts. Wider, it leads, and the words run down beside it. */
 .champions li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
-.champions h3, .champions li > :last-child { grid-column: 1 / -1; }
+.champions h3, .champions .facts { grid-column: 1 / -1; }
 .champions .badges { align-content: start; }
 @container (max-width: 14.49em) { .champions li { grid-template-columns: minmax(0, 1fr); } } /* very large text: the photo takes a row of its own, so the badges keep the full width */
 .portrait { width: 5.5rem; aspect-ratio: 4 / 5; margin-top: 0.75rem; object-fit: cover; }
 .credits { margin-top: 2rem; max-width: 40em; }
 .champions h3 { font-size: var(--name); line-height: 1; }
-.champions p { max-width: 34em; text-wrap: pretty; }
-.champions li > :last-child { margin-top: 0.75rem; border-left: 1px solid var(--on-field-quiet); padding-left: 0.5rem; } /* a thin rule holds the facts together: it lines up with the badges' edge, and the words with theirs */
+.champions .facts { margin-top: 0.75rem; }
 
 /* Five levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner.
    A placed horse gets only the left edge of the same frame: double for graded stakes, single for the rest. */
@@ -215,7 +214,8 @@ nav {
 .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 
 /* What is said of a horse, the same for every one: how it was bred, what it earned, what it did. Only the money is bright. */
-.horses li p + p { margin-top: 0; }
+.facts { margin-top: var(--under); border-left: 1px solid var(--on-field-quiet); padding-left: 0.5rem; } /* a thin rule holds them together: it lines up with the edge of a badge, and the words with the badge's words */
+.facts p { max-width: 34em; text-wrap: pretty; }
 .horses .bred { text-wrap: wrap; } /* when it takes two lines, the second starts at "out of" */
 .horses .money { color: var(--on-field); }
 .horses .record { margin-left: 0.5rem; color: var(--on-field-quiet); }
@@ -302,7 +302,7 @@ nav {
 
 @media (min-width: 40em) {
   .champions li { grid-template: auto auto 1fr / auto minmax(0, 1fr); column-gap: 1.5rem; }
-  .champions h3, .champions .badges, .champions li > :last-child { grid-column: 2; }
+  .champions h3, .champions .badges, .champions .facts { grid-column: 2; }
   .portrait { grid-area: 1 / 1 / span 3; width: 9rem; margin-top: calc(0.141 * var(--name)); } /* level with the tops of the name's capitals */
 
   .raised { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
