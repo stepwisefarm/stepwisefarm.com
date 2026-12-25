@@ -6,6 +6,24 @@
   font-display: swap;
 }
 
+/* Until the typeface arrives, the visitor's own serif, scaled so lines break in the same places: Georgia on most devices, Noto Serif on Android. */
+@font-face {
+  font-family: "Fallback Georgia";
+  src: local("Georgia");
+  size-adjust: 88.8%;
+  ascent-override: 108.4%;
+  descent-override: 35%;
+  line-gap-override: 10.1%;
+}
+@font-face {
+  font-family: "Fallback Noto";
+  src: local("Noto Serif"), local("NotoSerif-Regular");
+  size-adjust: 83.1%;
+  ascent-override: 115.5%;
+  descent-override: 37.4%;
+  line-gap-override: 10.8%;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -18,19 +36,18 @@
   --on-field-quiet: #e6d6ef;
   --gold: #ffcc00;
 
-  /* Type: 1.25 scale from a 20px body. */
-  --small: 1.125rem;
+  /* Type: six sizes, on a 1.25 scale from a 20px body. */
   --body: 1.25rem;
-  --lead: min(1.5625rem, 10.2vw);
-  --title: clamp(1.5625rem, 1.3rem + 1vw, 1.9375rem);
-  --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem));
+  --lead: min(1.5625rem, 10.2vw); /* horses' names, and leading lines */
+  --title: min(1.9375rem, 12.5vw); /* section headings and the contact links */
+  --large: min(12.5vw, clamp(1.9375rem, 1.3rem + 2.6vw, 3.0625rem)); /* the quote */
   --name: max(1.9375rem, min(10.2vw, 1.69rem + 3.3vw, 4.75rem)); /* "Naughty New Yorker" fits on one line; the rem floor grows with the visitor's text size */
-  --email: min(7.6vw, var(--large)); /* the address stays on one line at every width */
   --headline: min(19vw, 2.6rem + 6vw, 5.9375rem);
 
   /* Space: 8px steps. */
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --section: clamp(4.5rem, 10vw, 8rem);
+  --under: 0.5rem; /* from a name to what is said about it */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,14 +69,19 @@ body {
   background: var(--ground);
   color: var(--ink);
   overflow-wrap: break-word;
-  font: 400 var(--body)/1.5 "Goudy Bookletter 1911", "Goudy Old Style", Georgia, serif;
+  font: 400 var(--body)/1.5 "Goudy Bookletter 1911", "Fallback Georgia", "Fallback Noto", Georgia, serif;
 }
 
 h1, h2, h3, h4 { font-weight: 400; line-height: 1.1; text-wrap: balance; }
-h2 { font-size: var(--title); }
+/* The nameplate's double rule marks every section, and nothing else. Drawn as a background because Safari fills in a double border. */
+h2 { font-size: var(--title); padding-top: 1.5rem; background: linear-gradient(currentColor 1px, transparent 1px 3px, currentColor 3px) top / 100% 4px no-repeat; }
+h3 { font-size: var(--lead); }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
+li > p { margin-top: var(--under); max-width: 34em; text-wrap: pretty; }
 figcaption { margin-top: 1rem; font-size: min(var(--body), 10.2vw); color: var(--quiet); }
+cite { font-style: normal; } /* the typeface has no italic; a title's capitals set it apart */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* for screen readers */
 .whole { display: inline-block; } /* never splits across lines, e.g. a name and its DVM */
 
 a {
@@ -98,125 +120,139 @@ nav a {
 nav a:hover { text-decoration-color: var(--accent); }
 
 /* Opening */
-.opening { --below: 21.5rem; }
+.opening { margin-bottom: 3.5rem; }
 .opening img {
+  /* As tall as the window allows: first the headline and names must fit under it, then the champions' heading too. */
+  --names: 21.5rem;
+  --champions: 31rem;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: max(16rem, 100svh - var(--below)); /* leaves room for the headline and names on the first screen */
+  max-height: max(14rem, min(16rem, 100svh - var(--names)), 100svh - var(--champions));
   object-fit: cover;
   object-position: 50% 10%;
 }
 .opening h1 { font-size: var(--headline); line-height: 1; margin-top: 2rem; }
-.opening p { font-size: var(--lead); line-height: 1.35; margin-top: 0.75rem; max-width: 22em; }
+.opening p { font-size: var(--lead); line-height: 1.35; margin-top: 0.75rem; max-width: 22em; text-wrap: pretty; }
 
 /* Horses */
 .horses {
-  margin-top: var(--section);
-  padding-block: var(--section);
+  padding-block: 3rem var(--section);
   background: var(--field);
   color: var(--on-field);
 }
 .horses :focus-visible { outline-color: var(--gold); }
-.roll { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 5vw, 4rem); }
-.horses h2 { font-size: var(--large); max-width: 17em; }
-.roll h3 { font-size: var(--name); line-height: 1; }
-.roll p { margin-top: 0.75rem; font-size: var(--lead); line-height: 1.3; color: var(--gold); text-wrap: balance; }
-.roll p + p, .roll .record { max-width: 26em; font-size: var(--body); line-height: 1.5; color: var(--on-field-quiet); text-wrap: pretty; }
-.roll p + p { margin-top: 0.5rem; }
-.prose p, .opening p { text-wrap: pretty; }
-.tier { margin-top: calc(var(--section) * 0.75); font-size: var(--title); }
-.trophy { margin-top: calc(var(--section) * 0.75); }
-.mares { gap: 2rem; margin-top: 2rem; }
-.mares h4 { font-size: var(--large); }
-.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; margin-top: 1.5rem; }
-.more h4 { font-size: var(--lead); line-height: 1.2; }
-.more p { max-width: 26em; font-size: var(--small); line-height: 1.4; color: var(--on-field-quiet); text-wrap: pretty; }
+.horses p, .horses figcaption { color: var(--on-field-quiet); }
+.horses a, .prose a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
+
+.champions { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.champions h3 { font-size: var(--name); line-height: 1; }
+.champions p { margin-top: var(--under); text-wrap: pretty; }
+.horses .division { color: var(--gold); }
+.champions .division + p { margin-top: 0; }
+
+/* Three levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner. */
+.horses .badge { width: fit-content; margin: 0; border: 1px solid; padding: 2px 0.5rem; line-height: 1.4; text-wrap: balance; }
+.horses .badge.graded { border: 3px double; padding: 0 0.375rem; }
+.horses .badge.champion { border-color: var(--gold); background: var(--gold); color: var(--field); }
+.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+.behind { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section) 1.5rem; margin-block: var(--section); }
+.behind figure { order: -1; }
+.behind img { width: 100%; }
+.mares { display: grid; gap: 1.5rem; margin-top: 2rem; }
+
+.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.who .badge { margin-block: -0.25rem; } /* never pushes a name out of line with its neighbor */
 
 /* Story */
 .story { padding-top: var(--section); }
-.pair { display: grid; gap: 1.5rem; }
-.pair img { width: 100%; }
+.pair { display: grid; gap: 0.5rem; }
+.pair img { width: 100%; height: 100%; object-fit: cover; }
 .photos { margin-top: 2rem; }
 .quote { margin-top: 3rem; }
 .story blockquote { font-size: var(--large); line-height: 1.2; }
 .story blockquote p { text-indent: -0.42em; text-wrap: balance; } /* opening quote hangs in the margin */
-.foal { margin-top: 3rem; }
-.prose { margin-top: 2rem; max-width: 30em; }
+.foal { width: 100%; margin-top: 3rem; }
+.prose { margin-top: 2rem; }
+.prose p { max-width: 37.5rem; text-wrap: pretty; }
+.prose p:first-child { font-size: var(--lead); line-height: 1.35; }
 .prose p + p { margin-top: 1rem; }
 
 /* Now */
-.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: var(--section); }
-.now h2 + p { margin-top: 1rem; font-size: var(--large); line-height: 1.2; }
-.now ul { display: grid; gap: 1.5rem; }
-.now h3 { font-size: var(--title); }
-.now li p { margin-top: 0.25rem; max-width: 26em; text-wrap: pretty; }
+.now { padding-top: var(--section); }
+.now > p { margin-top: 2rem; font-size: var(--lead); line-height: 1.35; }
+.now ul { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
 
 /* Contact */
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 3rem;
-  padding-block: var(--section);
-}
-.contact p { margin-top: 1rem; }
-.contact a { display: block; width: fit-content; padding-block: 0.5rem; }
-.contact .email { margin-top: 0.25rem; font-size: var(--email); line-height: 1.2; color: var(--accent); cursor: pointer; }
+.contact { padding-block: var(--section); }
+.contact p { margin-top: 2rem; }
+.contact a { display: block; width: fit-content; padding-block: 0.4rem; font-size: min(8.7vw, var(--title)); line-height: 1.2; color: var(--accent); }
+.contact .email { margin-top: 0.25rem; cursor: pointer; }
 .email:not([role]) { color: inherit; text-decoration: none; cursor: text; } /* scripts off: plain text to read, not a dead link */
 .rest::before { content: "@" "gmail" ".com"; } /* EMAIL: the second half of the address, in separate pieces so robots don't find it */
-.contact img { width: 12rem; }
+.contact img { width: 12rem; margin-top: 2rem; }
 
 @media (max-width: 39.99em) {
   .top { flex-direction: column; }
-  .opening { --below: 25.5rem; }
-  .trophy { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); } /* edge to edge, so the plate can be read */
-  .opening picture { display: block; margin-inline: calc(-1 * var(--gutter)); }
-  .opening img { aspect-ratio: 1; max-height: max(14rem, 100svh - var(--below)); object-position: 50% 30%; }
+  .opening { margin-bottom: 2.5rem; }
+  .opening img { --names: 25.5rem; --champions: 37rem; aspect-ratio: 1; object-position: 50% 30%; }
+
+  /* Every photo runs edge to edge. */
+  .opening img, .behind img, .pair img, .foal { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
 }
 
 @media (min-width: 40em) {
-  .pair, .now, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two columns, the same two everywhere. */
+  .behind, .more, .pair, .story, .now, .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .story > h2, .photos, .quote, .now > h2, .contact > h2 { grid-column: 1 / -1; }
+
+  .behind figure { order: 0; }
+  .behind > div { display: grid; grid-template-rows: auto 1fr; }
+  .mares { align-content: space-between; }
   .more { row-gap: 2rem; }
-  .foal, .trophy { width: 24rem; }
+
+  /* The foal beside the Met Mile, as tall as those words, then the last two paragraphs side by side. */
+  .prose { display: contents; }
+  .prose p:nth-child(-n + 2) { grid-column: 2; }
+  .prose p:first-child { margin-top: 3rem; }
+  .prose p:nth-child(n + 3) { margin-top: 2rem; }
+  .foal { grid-area: 4 / 1 / span 2; margin-top: 3rem; height: 0; min-height: calc(100% - 3rem); object-fit: cover; object-position: 50% 40%; }
+  .now ul { margin-top: 2rem; }
 }
 
 @media (min-width: 64em) {
-  /* One shared grid, so the right-hand column lines up down the page. */
-  .opening, .roll li, .more, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .opening, .champions li, .behind, .more, .pair, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .opening picture { grid-column: 1 / -1; }
 
   /* Side by side, both sides hang from one line: the tops of their capitals, or a photo's top edge.
      This trims the space above the capitals, which grows with the type size. 0.359em comes from the font's own measurements. */
-  :is(.opening h1, .opening p, .roll:not(.mares) li > :first-child, .roll:not(.mares) li > :first-child + p, .proof .tier, .prose p:first-child, .contact h2)::before {
+  :is(.opening h1, .opening p, .champions h3, .champions li > :last-child > p:first-child, .quote blockquote, .now > p, .now li:first-child h3, .contact p)::before {
     content: "";
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
   }
-  .opening picture, .story h2, .photos { grid-column: 1 / -1; }
+  .now li:first-child h3::before { margin-bottom: -0.191em; } /* the same sum at this line height; Safari borrows the paragraph's line height here */
 
-  .opening { --below: 21rem; }
+  .opening img { --names: 19rem; --champions: 27.5rem; max-height: max(16rem, min(26rem, 100svh - var(--names)), 100svh - var(--champions)); }
   .opening h1, .opening p { margin-top: 2.75rem; }
+  .champions li > :last-child > p:first-child { margin-top: 0; }
 
-  /* The trophy sits in the honors column, with the mares stacked beside it. */
-  .proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
-  .trophy { grid-column: 2; grid-row: 1; width: 100%; }
+  /* Both photos end on one line. */
+  .pair img:first-child { aspect-ratio: 8 / 5; }
+  .pair img:last-child { height: 0; min-height: 100%; }
 
-  .roll li { grid-template-rows: auto 1fr; }
-  .roll li > :first-child { grid-row: 1 / span 2; }
-  .roll li p { grid-column: 2; }
-  .roll li > :first-child + p { margin-top: 0; }
-  .mares li { display: block; }
-  .mares li > :first-child + p { margin-top: 0.75rem; }
+  .quote { grid-column: 1; margin-top: 4rem; }
+  .prose p:nth-child(-n + 2) { grid-column: 1; }
+  .prose p:first-child { margin-top: 2.5rem; }
+  .prose p:nth-child(n + 3) { margin-top: 3rem; }
+  .foal { grid-area: 3 / 2 / span 3; margin-top: 4rem; min-height: calc(100% - 4rem); }
 
-  .quote { grid-column: 1 / -1; margin-top: 4rem; }
-  .foal { width: 30rem; margin-top: 4rem; }
-  .prose { grid-column: 2; margin-top: 4rem; }
-
-  .contact { align-items: start; }
+  .contact a { font-size: min(4.9vw, var(--title)); }
 }
 
 @media (min-width: 80em) {
-  .opening { --below: 19rem; }
+  .behind img { aspect-ratio: 8 / 9; object-fit: cover; object-position: 50% 20%; } /* as tall as the list of mares beside it */
 }
 
 @media (prefers-reduced-motion: no-preference) {
