@@ -1,40 +1,550 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stepwise Farm - Thoroughbred Racing</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepwise Farm: New York Thoroughbred breeders</title>
+  <meta name="description" content="Bill Wilmot, DVM, and Joan Taylor, DVM, breed New York Thoroughbreds. Their five New York-bred champions include Incurable Optimist and Midnight Disguise.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://www.stepwisefarm.com/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#150e1a" media="(prefers-color-scheme: dark)">
 
-	  <link href="https://fonts.googleapis.com/css?family=Droid+Serif|Goudy+Bookletter+1911" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-	  <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
-    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stepwise Farm">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Stepwise Farm: New York Thoroughbred breeders">
+  <meta property="og:description" content="Five New York-bred champions, bred by Bill Wilmot, DVM, and Joan Taylor, DVM.">
+  <meta property="og:url" content="https://www.stepwisefarm.com/">
+  <meta property="og:image" content="https://www.stepwisefarm.com/assets/img/link-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two horses walking through a sunlit paddock, with the Stepwise Farm nameplate.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@StepwiseFarm">
 
+  <!-- Tells search engines who this is. No email or postal address here: this part is read by robots. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.stepwisefarm.com/#farm",
+        "name": "Stepwise Farm",
+        "url": "https://www.stepwisefarm.com/",
+        "logo": "https://www.stepwisefarm.com/apple-touch-icon.png",
+        "image": "https://www.stepwisefarm.com/assets/img/link-preview.jpg",
+        "description": "Breeders of New York Thoroughbreds.",
+        "member": [
+          { "@type": "Person", "name": "Bill Wilmot", "honorificSuffix": "DVM" },
+          { "@type": "Person", "name": "Joan Taylor", "honorificSuffix": "DVM" }
+        ],
+        "sameAs": ["https://www.instagram.com/stepwisefarm/", "https://x.com/StepwiseFarm"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.stepwisefarm.com/#site",
+        "name": "Stepwise Farm",
+        "url": "https://www.stepwisefarm.com/",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://www.stepwisefarm.com/#farm" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/goudy-bookletter-1911.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/email.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
 </head>
-
 <body>
 
-	<header>
-    <div class="splashcenter">
-      <h5></h5>
-    </div>
-	</header>
+  <header class="top wrap">
+    <a class="home" href="#top" aria-label="Stepwise Farm, home"><svg class="nameplate" viewBox="0 0 150 72" aria-hidden="true"><use href="assets/img/nameplate.svg#plate"/></svg></a>
+  </header>
 
-	<section class="splash">
-		<div class="background-image"></div>
-    <div class="splashnav">
-		<h1><a href="horses.html">meet the ladies</a></h1>
-    <h1><a href="news.html">see who's running</a></h1>
-    <h1><a href="about.html">learn about us</a></h1>
-    <h1><a href="contact.html">get in touch</a></h1>
-    <h1><a href="https://www.instagram.com/stepwisefarm/" target="_blank"><i class="fa fa-instagram"></i></a></h1>
-    <h1><a href="https://www.twitter.com/stepwisefarm/" target="_blank"><i class="fa fa-twitter"></i></a></h1>
+  <!-- The links stay in reach as the page scrolls. Once the header is gone, nav.js frames them and shows this second, small logo. -->
+  <nav class="wrap" aria-label="Sections">
+    <div class="links">
+      <a class="home" href="#top" aria-label="Stepwise Farm, home"><svg class="nameplate" viewBox="0 0 150 72" aria-hidden="true"><use href="assets/img/nameplate.svg#plate"/></svg><img src="favicon.svg" width="32" height="32" alt=""></a>
+      <a href="#horses">Horses</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
     </div>
-	</section>
+  </nav>
 
+  <main>
+
+    <section class="opening wrap">
+      <picture>
+        <source media="(max-width: 39.99em)" width="834" height="834"
+          srcset="assets/img/paddock-square-480.webp 480w, assets/img/paddock-square-640.webp 640w, assets/img/paddock-square-834.webp 834w" sizes="100vw">
+        <img src="assets/img/paddock-wide-1280.webp" width="1280" height="720" fetchpriority="high"
+          srcset="assets/img/paddock-wide-960.webp 960w, assets/img/paddock-wide-1280.webp 1280w" sizes="(min-width: 80em) 75rem, 95vw"
+          alt="Two horses walk toward the camera through a paddock, low sun behind them.">
+      </picture>
+      <h1>Step wisely.</h1>
+      <p>New York Thoroughbreds, bred by <span class="whole">Bill Wilmot, DVM,</span> <span class="whole">and Joan Taylor,&nbsp;DVM.</span></p>
+    </section>
+
+    <!-- HORSES: three lists, the five champions, MARES and MORE HORSES. Every horse is written the same way: a name, badges, then three short lines.
+         To add one, copy this whole block into its list and change the words. The badge, the money line and the Equibase link are optional:
+         leave out any you don't have. If you have the link but no earnings, put it at the end of the line before.
+
+          <li>
+            <div class="who">
+              <h3>Name</h3>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2015 filly by Her Sire, <span class="whole">out of Her Dam</span></p>
+              <p class="money">Earned $100,000 <a class="record" href="https://www.equibase.com/..." target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Name</span></a></p>
+              <p>Highlights: what the horse won or placed in, and anything else worth knowing.</p>
+            </div>
+          </li>
+
+         Sex: colt, filly or gelding, as when racing. Only the mares under MARES say mare.
+         Mares: instead of Earned, two lines, winners produced and then what her foals earned. Copy a mare who is there.
+         Champions: a small photo follows the badges. Copy a champion who is there.
+         Under the list, one line says who took each small photo. The race or place is in the photo's alt text.
+         Badges, highest first: <p class="badge champion">New York-bred champion 3-year-old filly, 2018</p>, which always says New York,
+         then one stakes badge, the horse's best: <p class="badge graded">Graded stakes winner</p>, <p class="badge">Stakes winner</p>,
+         <p class="badge graded placed">Graded stakes placed</p> or <p class="badge placed">Stakes placed</p>. -->
+    <section class="horses" id="horses">
+      <div class="wrap">
+        <h2>Five <span class="whole">New York-bred</span> champions.</h2>
+        <ul class="champions">
+          <li>
+            <h3>Incurable Optimist</h3>
+            <div class="badges">
+              <p class="badge champion">New York-bred Horse of the Year, 1998</p>
+              <p class="badge graded">Graded stakes winner</p>
+            </div>
+            <img class="portrait" src="assets/img/champion-incurable-optimist.webp" width="288" height="360" loading="lazy"
+              alt="Incurable Optimist in the Pilgrim, 1998: a chestnut in a white hood at a gallop, his jockey in white silks.">
+            <div class="facts">
+              <p class="bred">1996 colt by Cure the Blues, <span class="whole">out of Miss Turlington</span></p>
+              <p class="money">Earned $271,310 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=4038073&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Incurable Optimist</span></a></p>
+              <p>Won all four of his turf races in 1998, including the Grade&nbsp;3 Pilgrim and Generous. <a href="https://www.thoroughbreddailynews.com/behrendtss-edict-is-an-incurable-optimist-legacy/" target="_blank" aria-describedby="new-tab">Leading sire in Argentina,&nbsp;2008</a>, and sire of two Horses of the Year there.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Naughty New Yorker</h3>
+            <div class="badges">
+              <p class="badge champion">New York-bred Horse of the Year, 2007</p>
+              <p class="badge graded">Graded stakes winner</p>
+            </div>
+            <img class="portrait" src="assets/img/champion-naughty-new-yorker.webp" width="288" height="360" loading="lazy"
+              alt="Naughty New Yorker at Old Friends at Cabin Creek: a dark horse in a halter, looking straight at the camera.">
+            <div class="facts">
+              <p class="bred">2002 colt by Quiet American, <span class="whole">out of Naughty Natisha</span></p>
+              <p class="money">Earned $1,089,884 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=6512643&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Naughty New Yorker</span></a></p>
+              <p>Won 11 stakes, including the Grade&nbsp;3 Red Smith,&nbsp;2006. Retired to Old Friends at Cabin Creek.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Holiday Disguise</h3>
+            <div class="badges">
+              <p class="badge champion">New York-bred champion female sprinter and older dirt female,&nbsp;2018</p>
+              <p class="badge graded">Graded stakes winner</p>
+            </div>
+            <img class="portrait" src="assets/img/champion-holiday-disguise.webp" width="208" height="260" loading="lazy"
+              alt="Holiday Disguise in the Dancin Renee, 2019: a bay with a white blaze at a gallop, her jockey in pink and blue silks.">
+            <div class="facts">
+              <p class="bred">2014 filly by Harlan’s Holiday, <span class="whole">out of Thin Disguise</span></p>
+              <p class="money">Earned $662,775 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=9647179&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Holiday Disguise</span></a></p>
+              <p>Won six stakes, including the Grade&nbsp;3 Distaff,&nbsp;2018.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Midnight Disguise</h3>
+            <div class="badges">
+              <p class="badge champion">New York-bred champion 3-year-old filly,&nbsp;2018</p>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <img class="portrait" src="assets/img/champion-midnight-disguise.webp" width="196" height="245" loading="lazy"
+              alt="Midnight Disguise in the Busher, 2018: nearly black with a white star, at a gallop, her jockey in purple and gold silks.">
+            <div class="facts">
+              <p class="bred">2015 filly by Midnight Lute, <span class="whole">out of Thin Disguise</span></p>
+              <p class="money">Earned $449,960 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=9893133&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Midnight Disguise</span></a></p>
+              <p>Won the Busanda, Busher and Bouwerie,&nbsp;2018. Bred and raced by Stepwise.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Twisted Tom</h3>
+            <div class="badges">
+              <p class="badge champion">New York-bred champion 3-year-old male,&nbsp;2017</p>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <img class="portrait" src="assets/img/champion-twisted-tom.webp" width="210" height="262" loading="lazy"
+              alt="Twisted Tom in the Empire Classic, 2017: a chestnut in a dark hood at a gallop, his jockey in light blue silks.">
+            <div class="facts">
+              <p class="bred">2014 gelding by Creative Cause, <span class="whole">out of Tiffany Twisted</span></p>
+              <p class="money">Earned $939,135 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=9683072&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Twisted Tom</span></a></p>
+              <p>Won five stakes in 2017 and ran sixth in the Belmont Stakes. Retired in 2022.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="credits">Photos beside the names: Incurable Optimist, NYRA. Naughty New Yorker, Old Friends at Cabin Creek. Holiday Disguise and Twisted Tom, Coglianese Photos. Midnight Disguise, Joe&nbsp;Labozzetta.</p>
+
+        <!-- Photos of champions. The last horse in the list comes first here, so on a phone his photo is the nearer one to his entry. -->
+        <div class="winners">
+          <figure>
+            <img src="assets/img/twisted-tom-belmont-656.webp" width="656" height="492" loading="lazy"
+              srcset="assets/img/twisted-tom-belmont-480.webp 480w, assets/img/twisted-tom-belmont-656.webp 656w" sizes="(min-width: 80em) 36.5rem, (min-width: 40em) 46vw, 100vw"
+              alt="Twisted Tom in profile in the paddock, ears up, wearing a dark hood. His jockey sits up in green and yellow silks, and the saddlecloth has the horse’s name and the Belmont Stakes logo. A woman in a red jacket walks in front.">
+            <figcaption>Twisted Tom before the Belmont Stakes,&nbsp;2017.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/midnight-disguise-busanda-750.webp" width="750" height="597" loading="lazy"
+              srcset="assets/img/midnight-disguise-busanda-480.webp 480w, assets/img/midnight-disguise-busanda-750.webp 750w" sizes="(min-width: 80em) 36.5rem, (min-width: 40em) 46vw, 100vw"
+              alt="Midnight Disguise, nearly black, at full stride along the rail. Her jockey wears purple silks with gold dots and a gold cap.">
+            <figcaption>Midnight Disguise winning the Busanda,&nbsp;2018. <span class="whole">Photo: Chelsea Durand.</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- MARES: written like every horse (see HORSES), with winners produced and foals' earnings in place of Earned. Joan's words and the trophies close the section. -->
+        <div class="behind">
+          <h2>The Stepwise mares behind them</h2>
+          <ul class="mares">
+            <li>
+              <div class="who">
+                <h3>Naughty Natisha</h3>
+                <p class="badge champion">New York Broodmare of the Year, 2007</p>
+              </div>
+              <div class="facts">
+                <p class="bred">1994 mare by Known Fact, <span class="whole">out of Noble Natisha</span></p>
+                <p>Produced 10&nbsp;winners <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=1430877&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Naughty Natisha</span></a></p>
+                <p class="money">Foals earned more than $2.4&nbsp;million</p>
+                <p>Dam of Naughty New Yorker.</p>
+              </div>
+            </li>
+            <li>
+              <h3>Thin Disguise</h3>
+              <div class="facts">
+                <p class="bred">2006 mare by Yes It’s True, <span class="whole">out of Naughty Natisha</span></p>
+                <p>Produced 8&nbsp;winners <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=7722518&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Thin Disguise</span></a></p>
+                <p class="money">Foals earned more than $1.8&nbsp;million</p>
+                <p>Dam of two 2018 champions, Holiday Disguise and Midnight Disguise.</p>
+              </div>
+            </li>
+            <li>
+              <h3>Miss Turlington</h3>
+              <div class="facts">
+                <p class="bred">1990 mare by Seattle Slew, <span class="whole">out of Class Play</span></p>
+                <p>Produced 12&nbsp;winners <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=1273769&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Miss Turlington</span></a></p>
+                <p class="money">Foals earned more than $540,000</p>
+                <p>Dam of Incurable Optimist.</p>
+              </div>
+            </li>
+            <li>
+              <h3>Tiffany Twisted</h3>
+              <div class="facts">
+                <p class="bred">2003 mare by Thunder Gulch, <span class="whole">out of Miss Turlington</span></p>
+                <p>Produced 8&nbsp;winners <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=6773709&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Tiffany Twisted</span></a></p>
+                <p class="money">Foals earned more than $1.5&nbsp;million</p>
+                <p>Dam of Twisted Tom.</p>
+              </div>
+            </li>
+          </ul>
+          <figure class="quote">
+            <blockquote><p>“She was my favorite broodmare.”</p></blockquote>
+            <figcaption><span class="whole">Joan Taylor, DVM,</span> on Naughty Natisha. <a href="https://www.bloodhorse.com/horse-racing/articles/209185/naughty-natisha-dies-at-22" target="_blank" aria-describedby="new-tab">BloodHorse,&nbsp;2016</a>.</figcaption>
+          </figure>
+          <figure class="trophies">
+            <img src="assets/img/five-trophies-1024.webp" width="1024" height="768" loading="lazy"
+              srcset="assets/img/five-trophies-480.webp 480w, assets/img/five-trophies-800.webp 800w, assets/img/five-trophies-1024.webp 1024w" sizes="(min-width: 80em) 54rem, (min-width: 64em) 70vw, 100vw"
+              alt="Bronze trophies of horses on a dinner table, beside a program headed New York Bred Divisional Champions. The plates name Midnight Disguise and Holiday Disguise.">
+            <figcaption>2018 champion trophies for Holiday Disguise and Midnight&nbsp;Disguise.</figcaption>
+          </figure>
+        </div>
+
+        <!-- MORE HORSES: the block to copy is under HORSES, above.
+             Order: graded stakes winners, stakes winners, horses placed in stakes, then the rest: first by earnings, then horses known for something other than racing.
+             If Stepwise co-bred or only raced the horse, say so in the highlights. -->
+        <h2>More Stepwise horses</h2>
+        <ul class="more">
+          <li>
+            <div class="who">
+              <h3>Time’s Mistress</h3>
+              <p class="badge graded">Graded stakes winner</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2004 filly by Mr. Greeley, <span class="whole">out of Doyenne</span></p>
+              <p class="money">Earned $260,581 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=7106079&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Time’s Mistress</span></a></p>
+              <p>Won the Grade&nbsp;3 Miss Preakness,&nbsp;2007.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Pupil</h3>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <div class="facts">
+              <p class="bred">1999 filly by Unbridled, <span class="whole">out of Naughty Natisha</span></p>
+              <p class="money">Earned $204,280 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=4823731&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Pupil</span></a></p>
+              <p>Won the Maryland Racing Media Handicap,&nbsp;2003. Second in the Grade&nbsp;2 Cotillion,&nbsp;2002.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Platinum Blonde</h3>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <div class="facts">
+              <p class="bred">1993 filly by Silver Hawk, <span class="whole">out of Lovin Touch</span></p>
+              <p class="money">Earned $98,129 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=1395989&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Platinum Blonde</span></a></p>
+              <p>Won the Natalma,&nbsp;1995. Raced by Stepwise and partners.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Background Artist</h3>
+              <p class="badge">Stakes winner</p>
+            </div>
+            <div class="facts">
+              <p class="bred">1991 gelding by Count Danzig, <span class="whole">out of Tristana</span></p>
+              <p class="money">Earned $206,752 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=1319774&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Background Artist</span></a></p>
+              <p>Won the New York Breeders’ Futurity,&nbsp;1993. Raced by Stepwise.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Forest Caraway</h3>
+              <p class="badge graded placed">Graded stakes placed</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2018 filly by Bodemeister, <span class="whole">out of Thin Disguise</span></p>
+              <p class="money">Earned $159,380 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=10450244&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Forest Caraway</span></a></p>
+              <p>Second in the Grade&nbsp;1 Del Mar Debutante,&nbsp;2020. <span class="whole">Co-bred</span> by Stepwise.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Feisty Step</h3>
+              <p class="badge graded placed">Graded stakes placed</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2000 filly by Coronado’s Quest, <span class="whole">out of Miss Turlington</span></p>
+              <p class="money">Earned $50,950 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=5208922&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Feisty Step</span></a></p>
+              <p>Third in the Grade&nbsp;2 Demoiselle,&nbsp;2002.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Deceived</h3>
+              <p class="badge placed">Stakes placed</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2011 colt by Broken Vow, <span class="whole">out of Naughty Natisha</span></p>
+              <p class="money">Earned $139,000 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=9057846&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Deceived</span></a></p>
+              <p>Third in the Damon Runyon,&nbsp;2013, and the Mike Lee,&nbsp;2014.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Most Happy Fella</h3>
+              <p class="badge placed">Stakes placed</p>
+            </div>
+            <div class="facts">
+              <p class="bred">2007 gelding by Ecton Park, <span class="whole">out of Doyenne</span></p>
+              <p class="money">Earned $432,791 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=8003245&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Most Happy Fella</span></a></p>
+              <p>Won nine races. Third in the Sunny and Mild Stakes,&nbsp;2011.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Unavenged</h3>
+            </div>
+            <div class="facts">
+              <p class="bred">2009 filly by Empire Maker, <span class="whole">out of Naughty Natisha</span></p>
+              <p class="money">Earned $861,747 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=8613638&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Unavenged</span></a></p>
+              <p>Won five races in Japan.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>American Creed</h3>
+            </div>
+            <div class="facts">
+              <p class="bred">2011 colt by Quiet American, <span class="whole">out of Thin Disguise</span></p>
+              <p class="money">Earned $298,909 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=9062518&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for American Creed</span></a></p>
+              <p>Won eight races.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Transplendid</h3>
+            </div>
+            <div class="facts">
+              <p class="bred">2010 filly by Elusive Quality, <span class="whole">out of Doyenne</span></p>
+              <p class="money">Earned $66,533 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=8821967&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Transplendid</span></a></p>
+              <p><a href="https://www.nytbreeders.org/news/2019/11/06/transplendid-ft-nov-2019/" target="_blank" aria-describedby="new-tab">Sold for $1.4&nbsp;million</a> as a broodmare,&nbsp;2019. Dam of Dennis’ Moment, winner of the Grade&nbsp;3 Iroquois.</p>
+            </div>
+          </li>
+          <li>
+            <div class="who">
+              <h3>Jacob’s Arch</h3>
+            </div>
+            <div class="facts">
+              <p class="bred">2001 gelding by Arch, <span class="whole">out of Naughty Natisha</span></p>
+              <p class="money">Earned $100,345 <a class="record" href="https://www.equibase.com/profiles/Results.cfm?type=Horse&amp;refno=6159681&amp;registry=T" target="_blank" aria-describedby="new-tab">Equibase<span class="unseen"> record for Jacob’s Arch</span></a></p>
+              <p>Won five races, then six divisional dressage titles at age&nbsp;20.</p>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Nobody has confirmed which horses these are, so don't name them. They are three different horses, not one growing up.
+             The horse posed for its sale always shows whole, with the photographer's mark. -->
+        <div class="raised">
+          <figure>
+            <img src="assets/img/mare-and-foal-768.webp" width="768" height="768" loading="lazy"
+              srcset="assets/img/mare-and-foal-480.webp 480w, assets/img/mare-and-foal-768.webp 768w" sizes="(min-width: 80em) 23.5rem, (min-width: 40em) 30vw, 48vw"
+              alt="A dark mare bends her head to a newborn foal lying in straw.">
+            <figcaption>Newborn.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/foal-running-1024.webp" width="1024" height="768" loading="lazy"
+              srcset="assets/img/foal-running-480.webp 480w, assets/img/foal-running-800.webp 800w, assets/img/foal-running-1024.webp 1024w" sizes="(min-width: 80em) 23.5rem, (min-width: 40em) 30vw, 48vw"
+              alt="A chestnut foal gallops across a pasture.">
+            <figcaption>Out for a run.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/posed-before-sale-1073.webp" width="1073" height="732" loading="lazy"
+              srcset="assets/img/posed-before-sale-480.webp 480w, assets/img/posed-before-sale-800.webp 800w, assets/img/posed-before-sale-1073.webp 1073w" sizes="(min-width: 80em) 26rem, (min-width: 40em) 33vw, 100vw"
+              alt="A chestnut horse with a white blaze and white legs stands side-on at the edge of a green field, a hand holding the lead.">
+            <figcaption>Posed before a sale. <span class="whole">Photo: Sara Fagan.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="story wrap" id="story">
+      <h2>Story</h2>
+      <figure class="photos">
+        <div class="pair">
+          <img src="assets/img/past-1200.webp" width="1200" height="900" loading="lazy"
+            srcset="assets/img/past-480.webp 480w, assets/img/past-800.webp 800w, assets/img/past-1200.webp 1200w" sizes="(min-width: 80em) 42.5rem, (min-width: 64em) 53vw, (min-width: 40em) 46vw, 100vw"
+            alt="Bill and Joan smile across a lunch table, both dark-haired. Bill has a racing paper open; Joan holds up a program.">
+          <img src="assets/img/present-1200.webp" width="1200" height="900" loading="lazy"
+            srcset="assets/img/present-480.webp 480w, assets/img/present-800.webp 800w, assets/img/present-1200.webp 1200w" sizes="(min-width: 80em) 36rem, (min-width: 64em) 46vw, (min-width: 40em) 46vw, 100vw"
+            alt="Bill and Joan years later, gray-haired, his arm around her shoulders under a striped tent. Joan raises a glass of wine.">
+        </div>
+        <figcaption>Bill and Joan, years apart.</figcaption>
+      </figure>
+      <figure class="quote motto">
+        <blockquote><p>“The horse business is a challenging business, so you want to step wisely in it.”</p></blockquote>
+        <figcaption><span class="whole">Joan Taylor, DVM,</span> on the name. <a href="https://saratogaliving.com/stepwise-farm-hits-high-point-twisted-tom-starter-belmont/" target="_blank" aria-describedby="new-tab">Saratoga Living,&nbsp;2017</a>.</figcaption>
+      </figure>
+      <figure class="company">
+        <img src="assets/img/bill-with-horses-1024.webp" width="1024" height="769" loading="lazy"
+          srcset="assets/img/bill-with-horses-480.webp 480w, assets/img/bill-with-horses-800.webp 800w, assets/img/bill-with-horses-1024.webp 1024w" sizes="(min-width: 80em) 36rem, (min-width: 40em) 55vw, 100vw"
+          alt="Bill as a young man in a denim jacket and dark glasses, with four horses crowded around him. One nuzzles his face.">
+        <figcaption>Bill and company.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>In 1975, with fewer than ten horses in his stable, Bill trained Gold and Myrrh to win the Grade&nbsp;1 Met Mile. They beat Forego, the reigning Horse of the Year, and equaled the stakes record.</p>
+        <figure class="quote">
+          <blockquote><p>“I didn’t know he was going to beat Forego.”</p></blockquote>
+          <figcaption><span class="whole">Bill Wilmot, DVM,</span> on Gold and Myrrh. <a href="https://www.bloodhorse.com/horse-racing/articles/234045/met-mile-proved-highlight-for-wilmot-as-a-trainer" target="_blank" aria-describedby="new-tab">BloodHorse,&nbsp;2019</a>.</figcaption>
+        </figure>
+        <p>In 1977 he left training. At Tufts’ new vet school he met Joan, now his wife, and both graduated in its first class. They bought 200 acres in 1981, while still in school. The opening scene of Robert Redford’s <cite>The Horse Whisperer</cite>, from 1998, was filmed there. By 2017, about 150 foals had been delivered at the farm. They include several graded stakes winners and have earned millions of dollars.</p>
+        <p>Bill sits on the board of the New York State Thoroughbred Breeding and Development Fund, and has been on Cornell’s <a href="https://www.vet.cornell.edu/research/college-research-office/harry-m-zweig-memorial-fund-equine-research/committee-members/william-wilmot-dvm" target="_blank" aria-describedby="new-tab">Zweig equine research committee</a> since 1992. Joan was a director of the New York Thoroughbred Breeders from 2015 to 2021.</p>
+      </div>
+    </section>
+
+    <!-- NOW: some of the mares Stepwise owns today. To add one, copy a whole <li>...</li> and change the name and the line under it. -->
+    <section class="now wrap" id="now">
+      <h2>Now</h2>
+      <!-- The caption is the figcaption line; keep the photo credit in it. -->
+      <figure>
+        <picture>
+          <source media="(min-width: 64em)" srcset="assets/img/bill-and-joan-wide-720.webp 720w, assets/img/bill-and-joan-wide-1360.webp 1360w" sizes="(min-width: 80em) 42.5rem, 54vw" width="1360" height="798">
+          <img src="assets/img/bill-and-joan-close-1240.webp" width="1240" height="930" loading="lazy"
+            srcset="assets/img/bill-and-joan-close-480.webp 480w, assets/img/bill-and-joan-close-800.webp 800w, assets/img/bill-and-joan-close-1240.webp 1240w" sizes="(min-width: 40em) 46vw, 100vw"
+            alt="Joan and Bill smile in the sun beside a rider in a bright green top and helmet, who holds Midnight Disguise, nearly black with a white star.">
+        </picture>
+        <figcaption>Bill and Joan with Midnight Disguise. <span class="whole">Photo: Linda Rice Racing.</span></figcaption>
+      </figure>
+      <p>Stepwise still breeds Thoroughbreds. <span class="whole">Its mares include:</span></p>
+      <ul>
+        <li>
+          <h3>Midnight Disguise</h3>
+          <p>Owned by Stepwise, now a broodmare.</p>
+        </li>
+        <li>
+          <h3>Thin Disguise</h3>
+          <p>Owned in partnership.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- NEWS: articles about the farm and its horses, newest first. To add one, copy a whole <li>...</li> and change the address, the headline, and the source and year under it. -->
+    <section class="news wrap" id="news">
+      <h2>In the news</h2>
+      <figure class="quote">
+        <blockquote><p>“They really do care about their horses.”</p></blockquote>
+        <figcaption>Jacob’s Arch’s owner, on Bill and Joan. <a href="https://www.nytbreeders.org/news/2022/02/23/jacobs-arch-continues-to-thrive-in-second-career/" target="_blank" aria-describedby="new-tab">New York Thoroughbred Breeders,&nbsp;2022</a>.</figcaption>
+      </figure>
+      <ul>
+        <li>
+          <h3><a href="https://www.nyra.com/aqueduct/news/1998-ny-horse-of-the-year-incurable-optimist-leaves-behind-strong-legacy-in-argentina" target="_blank" aria-describedby="new-tab">1998 NY Horse of the Year Incurable Optimist leaves behind strong legacy in Argentina</a></h3>
+          <p>New York Racing Association,&nbsp;2024</p>
+        </li>
+        <li>
+          <h3><a href="https://www.nytbreeders.org/news/2022/02/23/jacobs-arch-continues-to-thrive-in-second-career/" target="_blank" aria-describedby="new-tab">Jacob’s Arch continues to thrive in second career</a></h3>
+          <p>New York Thoroughbred Breeders,&nbsp;2022</p>
+        </li>
+        <li>
+          <h3><a href="https://www.nytbreeders.org/news/2022/02/06/retirement-day-arrives-for-twisted-tom/" target="_blank" aria-describedby="new-tab">Retirement day arrives for Twisted Tom</a></h3>
+          <p>New York Thoroughbred Breeders,&nbsp;2022</p>
+        </li>
+        <li>
+          <h3><a href="https://www.nytbreeders.org/news/2021/03/11/naughty-new-yorker-back-to-empire-state-for-retirement/" target="_blank" aria-describedby="new-tab">Naughty New Yorker back to Empire State for retirement</a></h3>
+          <p>New York Thoroughbred Breeders,&nbsp;2021</p>
+        </li>
+        <li>
+          <h3><a href="https://www.nytbreeders.org/news/2021/02/12/first-foal-out-of-midnight-disguise-arrives/" target="_blank" aria-describedby="new-tab">First foal out of Midnight Disguise arrives</a></h3>
+          <p>New York Thoroughbred Breeders,&nbsp;2021</p>
+        </li>
+        <li>
+          <h3><a href="https://lindarice.com/news/voodoo-song-disguise-sisters-win-ny-bred-awards" target="_blank" aria-describedby="new-tab">Voodoo Song and ‘Disguise Sisters’ win <span class="whole">NY-bred</span> awards</a></h3>
+          <p>Linda Rice Racing,&nbsp;2019</p>
+        </li>
+        <li>
+          <h3><a href="https://www.nytbreeders.org/news/2019/06/15/holiday-disguise-dancin-renee/" target="_blank" aria-describedby="new-tab">Holiday Disguise hoofs it in Dancin Renee</a></h3>
+          <p>New York Thoroughbred Breeders,&nbsp;2019</p>
+        </li>
+        <li>
+          <h3><a href="https://www.bloodhorse.com/horse-racing/articles/234045/met-mile-proved-highlight-for-wilmot-as-a-trainer" target="_blank" aria-describedby="new-tab">Met Mile proved highlight for Wilmot as a trainer</a></h3>
+          <p>BloodHorse,&nbsp;2019</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p>Write to Bill and Joan.</p>
+        <!-- EMAIL: only the first half of the address is here, to keep it from spam robots. The rest is in styles.css, under EMAIL,
+             and assets/js/email.js joins them for people. Never type a whole address anywhere in this repo. -->
+        <a class="email">stepwisefarm<span class="rest"></span></a>
+        <a href="https://www.instagram.com/stepwisefarm/" target="_blank" aria-describedby="new-tab">Instagram</a>
+        <a href="https://x.com/StepwiseFarm" target="_blank" aria-describedby="new-tab" aria-label="X, formerly Twitter">X</a>
+      </div>
+      <img src="assets/img/silks.svg" width="90" height="84" loading="lazy" alt="Stepwise racing silks: purple with three gold dots, gold sleeves banded in purple, and a gold cap.">
+    </section>
+
+    <!-- Every link that leaves the site has target="_blank", which also draws its arrow, and aria-describedby="new-tab", which reads this line out. -->
+    <p id="new-tab" hidden>Opens in a new tab</p>
+  </main>
 
 </body>
-
 </html>
