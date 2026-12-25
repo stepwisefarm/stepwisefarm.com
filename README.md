@@ -8,11 +8,22 @@ The Stepwise Farm website: one page (`index.html`) and one stylesheet (`assets/c
 
 **Publish it:** merge `dev` into `master`. Vercel puts it live. Old page addresses redirect through `vercel.json`.
 
-**Edit the horses:** in `index.html`, find `HORSES` for the five champions, `MARES` for the mares behind them, `MORE HORSES` for the longer list, and `NOW` for the mares Stepwise owns today. To add one, copy a whole `<li>` block from the same list and change the words. If Stepwise co-bred or only raced the horse, say so in its record.
+**Edit the horses:** in `index.html`, find `HORSES` for the five champions, `MARES` for the mares behind them, `MORE HORSES` for the longer list, and `NOW` for the mares Stepwise owns today.
 
-- **Order of the longer list:** graded stakes winners, stakes winners, horses placed in stakes, then the rest by earnings.
-- **Badges:** gold for a champion, `<p class="badge champion">New York-bred champion, 2018</p>`, always with "New York" in it. Then one of `<p class="badge graded">Graded stakes winner</p>` or `<p class="badge">Stakes winner</p>`. Leave out any that don't apply.
-- **Equibase link:** the `<a>` at the end of a record. Change both the address and the horse's name inside it, which screen readers read out. In the address, write `&` as `&amp;`. Leave the link out if there isn't one.
+Every horse in the first three lists is written the same way. The note at `HORSES` has a block to copy:
+
+1. Name, then badges (optional).
+2. Breeding: `2014 gelding by Creative Cause, out of Tiffany Twisted`.
+3. Money (optional): `Earned $939,135`, then the Equibase link. For the mares, two lines instead: winners produced, then what her foals earned.
+4. Highlights, in a line or two. If Stepwise co-bred or only raced the horse, say so here.
+
+- **Order of the longer list:** graded stakes winners, stakes winners, horses placed in stakes, then the rest: first by earnings, then horses known for something other than racing.
+- **Badges:** gold for a champion, `<p class="badge champion">New York-bred champion 3-year-old filly, 2018</p>`, always with "New York" in it. Then one stakes badge, the horse's best: `<p class="badge graded">Graded stakes winner</p>`, `<p class="badge">Stakes winner</p>`, `<p class="badge graded placed">Graded stakes placed</p>` or `<p class="badge placed">Stakes placed</p>`. Leave out any that don't apply.
+- **Equibase link:** at the end of the money line (for a mare, after her winners). Change both the address and the horse's name inside it, which screen readers read out. In the address, write `&` as `&amp;`. Leave the link out if there isn't one.
+
+**Add an article:** in `index.html`, find `NEWS`. Copy a whole `<li>` block and change the address, the headline, and the source and year under it. Newest first, headlines in sentence case.
+
+**The floating menu:** the stylesheet keeps the links on screen as the page scrolls. `assets/js/nav.js` only adds their frame and the small logo.
 
 **Edit the email:** the address is kept in two halves to hide it from spam robots, and `assets/js/email.js` joins them when a visitor uses it. Find `EMAIL` in `index.html` for the part before the @, and `EMAIL` in `assets/css/styles.css` for the rest, which stays in separate quoted pieces. This repo is public, so never type a whole address in any file, commit message or pull request.
 

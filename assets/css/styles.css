@@ -63,10 +63,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ul, figure, blockquote { margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
-  background: var(--ground);
+  container-type: inline-size; /* so the links can tell whether they fit, whatever the text size */
   color: var(--ink);
   overflow-wrap: break-word;
   font: 400 var(--body)/1.5 "Goudy Bookletter 1911", "Fallback Georgia", "Fallback Noto", Georgia, serif;
@@ -83,6 +83,7 @@ figcaption { margin-top: 1rem; font-size: min(var(--body), 10.2vw); color: var(-
 cite { font-style: normal; } /* the typeface has no italic; a title's capitals set it apart */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* for screen readers */
 .whole { display: inline-block; } /* never splits across lines, e.g. a name and its DVM */
+a .whole { display: inline; white-space: nowrap; } /* the same inside a link, without breaking its underline */
 
 a {
   color: inherit;
@@ -99,25 +100,52 @@ a:hover { text-decoration-thickness: 3px; }
   padding-inline: var(--gutter);
 }
 
-/* Top */
-.top {
+/* Top: the header keeps room for the links, and the links are pulled up into it. That lets them stay on screen after the header has gone. */
+.top { padding-block: 1.5rem; }
+.home { display: block; width: fit-content; }
+.nameplate { display: block; width: 150px; height: 72px; }
+
+nav {
+  --beside: calc(1.5rem + 36px - 1.375rem); /* centers the links on the nameplate */
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 1.5rem;
+  justify-content: flex-end;
+  margin-block: calc(-2.75rem - var(--beside)) var(--beside);
+  pointer-events: none; /* only the links themselves catch a click */
+  overflow-x: clip; /* the links slide when they start to float; never let that widen the page */
 }
-.nameplate { width: 150px; height: 72px; }
-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-inline: -0.75rem; }
-nav a {
+.links { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-inline: -0.75rem; background: var(--ground); pointer-events: auto; }
+.links a:not(.home) {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   padding-inline: 0.75rem;
   text-decoration-color: transparent;
 }
-nav a:hover { text-decoration-color: var(--accent); }
+.links a:not(.home):hover { text-decoration-color: var(--accent); }
+.links :focus-visible { outline-offset: -4px; } /* inside the frame, where it shows over anything */
+
+/* Floating: the links in a frame like the nameplate's, with the nameplate itself beside them. */
+.links::before { content: ""; position: absolute; inset: -3px; border: 1px solid; outline: 1px solid; outline-offset: -3px; background: var(--ground); opacity: 0; } /* two rules, because Safari fills in a double border here */
+.links a { position: relative; }
+.links .home { --height: calc(2.75rem + 6px); position: absolute; top: -3px; right: calc(100% + 3px); background: var(--ground); opacity: 0; visibility: hidden; }
+.links .nameplate { width: calc(var(--height) * 150 / 72); height: var(--height); }
+.links .home img { display: none; }
+
+/* Only where the links fit on one line, so they never take much of a small screen or of very large text. An em here is the size of the page's text. */
+@container (min-width: 14.5em) {
+  @media (min-height: 20em) {
+    nav { position: sticky; top: calc(0.5rem + 3px); }
+    .floating .links::before, .floating .home { opacity: 1; visibility: visible; }
+    /* A section's double rule stops just below the links. */
+    .horses { scroll-margin-top: -2rem; }
+    .story, .now, .news, .contact { scroll-margin-top: calc(1rem - var(--section)); }
+  }
+}
+@media (min-width: 18em) and (min-height: 20em) {
+  html { scroll-padding-block: 4.5rem 1.5rem; } /* nothing lands, or takes the focus, underneath */
+}
 
 /* Opening */
 .opening { margin-bottom: 3.5rem; }
@@ -142,28 +170,38 @@ nav a:hover { text-decoration-color: var(--accent); }
 }
 .horses :focus-visible { outline-color: var(--gold); }
 .horses p, .horses figcaption { color: var(--on-field-quiet); }
-.horses a, .prose a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
+.horses a, .prose a, .news a { padding-block: 0.6em; text-decoration-color: currentColor; } /* easy to tap, without spreading the lines */
 
 .champions { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
 .champions h3 { font-size: var(--name); line-height: 1; }
 .champions p { margin-top: var(--under); text-wrap: pretty; }
-.horses .division { color: var(--gold); }
-.champions .division + p { margin-top: 0; }
 
-/* Three levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner. */
+/* Five levels, like nameplates: solid gold for a champion, a double rule for a graded stakes winner, a single rule for a stakes winner.
+   A placed horse gets only the left edge of the same frame: double for graded stakes, single for the rest. */
 .horses .badge { width: fit-content; margin: 0; border: 1px solid; padding: 2px 0.5rem; line-height: 1.4; text-wrap: balance; }
 .horses .badge.graded { border: 3px double; padding: 0 0.375rem; }
+.horses .badge.placed { border-block: 0; border-right: 0; padding-block: 3px; }
 .horses .badge.champion { border-color: var(--gold); background: var(--gold); color: var(--field); }
+@media (forced-colors: active) { .horses .badge.champion { border-width: 3px; padding: 0 0.375rem; } } /* the gold is gone, so a heavy frame keeps it first */
 .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+/* What is said of a horse, the same for every one: how it was bred, what it earned, what it did. Only the money is bright. */
+.horses li p + p { margin-top: 0; }
+.horses .bred { text-wrap: wrap; } /* when it takes two lines, the second starts at "out of" */
+.horses .money { color: var(--on-field); }
+.horses .record { margin-left: 0.5rem; color: var(--on-field-quiet); }
 
 .behind { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section) 1.5rem; margin-block: var(--section); }
 .behind figure { order: -1; }
 .behind img { width: 100%; }
-.mares { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.favorite { margin-top: calc(2.5rem - var(--section)); font-size: var(--lead); line-height: 1.35; text-wrap: balance; } /* closes the mares, nearer to them than the next section is */
+.mares { display: grid; gap: 2rem; margin-top: 2rem; }
 
-.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
 .who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .who .badge { margin-block: -0.25rem; } /* never pushes a name out of line with its neighbor */
+
+.horses .pair { margin-top: var(--section); }
 
 /* Story */
 .story { padding-top: var(--section); }
@@ -184,17 +222,28 @@ nav a:hover { text-decoration-color: var(--accent); }
 .now > p { margin-top: 2rem; font-size: var(--lead); line-height: 1.35; }
 .now ul { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
 
+/* News */
+.news { padding-top: var(--section); }
+.news > p { margin-top: 2rem; font-size: var(--lead); line-height: 1.35; text-wrap: balance; }
+.news ul { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.news h3 a { padding-block: 0.8em 0; } /* clear of the source underneath */
+.news h3 { font-size: var(--body); line-height: 1.5; } /* smaller than the line above them, which leads */
+.news li p { margin-top: 0; color: var(--quiet); }
+
 /* Contact */
 .contact { padding-block: var(--section); }
 .contact p { margin-top: 2rem; }
-.contact a { display: block; width: fit-content; padding-block: 0.4rem; font-size: min(8.7vw, var(--title)); line-height: 1.2; color: var(--accent); }
+.contact a { display: block; width: fit-content; min-width: 2.75rem; padding-block: 0.4rem; font-size: min(8.7vw, var(--title)); line-height: 1.2; color: var(--accent); }
 .contact .email { margin-top: 0.25rem; cursor: pointer; }
 .email:not([role]) { color: inherit; text-decoration: none; cursor: text; } /* scripts off: plain text to read, not a dead link */
 .rest::before { content: "@" "gmail" ".com"; } /* EMAIL: the second half of the address, in separate pieces so robots don't find it */
 .contact img { width: 12rem; margin-top: 2rem; }
 
 @media (max-width: 39.99em) {
-  .top { flex-direction: column; }
+  .top { padding-bottom: 4.75rem; }
+  .top .home { margin-inline: auto; }
+  nav { justify-content: center; margin-block: -4.25rem 1.5rem; }
+  @container (min-width: 14.5em) { .floating .links { transform: translateX(calc((2.75rem + 6px) * 75 / 72)); } } /* half the small nameplate, so the two stay centered */
   .opening { margin-bottom: 2.5rem; }
   .opening img { --names: 25.5rem; --champions: 37rem; aspect-ratio: 1; object-position: 50% 30%; }
 
@@ -202,15 +251,23 @@ nav a:hover { text-decoration-color: var(--accent); }
   .opening img, .behind img, .pair img, .foal { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
 }
 
+/* Too narrow for the small nameplate: the dots from the silks stand in for it. */
+@container (max-width: 19.19em) {
+  .links .home { background: none; } /* the dots have round corners */
+  .links .nameplate { display: none; }
+  .links .home img { display: block; width: var(--height); max-width: none; height: var(--height); }
+  .floating .links { transform: translateX(calc(1.375rem + 3px)); }
+}
+@container (max-width: 14.49em) { .floating .links { transform: none; } }
+
 @media (min-width: 40em) {
   /* Two columns, the same two everywhere. */
-  .behind, .more, .pair, .story, .now, .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .behind, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
   .story > h2, .photos, .quote, .now > h2, .contact > h2 { grid-column: 1 / -1; }
 
-  .behind figure { order: 0; }
-  .behind > div { display: grid; grid-template-rows: auto 1fr; }
-  .mares { align-content: space-between; }
-  .more { row-gap: 2rem; }
+  .behind figure { order: 0; align-self: start; position: sticky; top: 5.5rem; } /* stays beside the mares, who take more room than the photo */
+  .favorite { grid-column: 1 / -1; }
+  .news ul { row-gap: 2rem; }
 
   /* The foal beside the Met Mile, as tall as those words, then the last two paragraphs side by side. */
   .prose { display: contents; }
@@ -219,16 +276,17 @@ nav a:hover { text-decoration-color: var(--accent); }
   .prose p:nth-child(n + 3) { margin-top: 2rem; }
   .foal { grid-area: 4 / 1 / span 2; margin-top: 3rem; height: 0; min-height: calc(100% - 3rem); object-fit: cover; object-position: 50% 40%; }
   .now ul { margin-top: 2rem; }
-  .contact a { font-size: min(4.4vw, var(--title)); } /* the address stays inside its column */
+  .contact a { font-size: min(4.3vw, var(--title)); } /* the address stays inside its column */
 }
 
 @media (min-width: 64em) {
-  .opening, .champions li, .behind, .more, .pair, .story, .now, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .opening, .champions li, .behind, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
   .opening picture { grid-column: 1 / -1; }
+  .opening h1, .opening p { align-self: last baseline; } /* the names end on the headline's baseline */
 
-  /* Side by side, both sides hang from one line: the tops of their capitals, or a photo's top edge.
+  /* Side by side, both sides hang from one line: the tops of their capitals, or a photo's top edge. Only the opening differs, above.
      This trims the space above the capitals, which grows with the type size. 0.359em comes from the font's own measurements. */
-  :is(.opening h1, .opening p, .champions h3, .champions li > :last-child > p:first-child, .quote blockquote, .now > p, .now li:first-child h3, .contact p)::before {
+  :is(.opening h1, .champions h3, .champions li > :last-child > p:first-child, .quote blockquote, .now > p, .now li:first-child h3, .contact p)::before {
     content: "";
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
@@ -252,10 +310,20 @@ nav a:hover { text-decoration-color: var(--accent); }
   .contact a { font-size: min(4.9vw, var(--title)); }
 }
 
+/* The opening's right column is narrow here: one size down keeps the words to two lines, with both names on the second. */
+@media (min-width: 64em) and (max-width: 74.99em) {
+  .opening p { font-size: var(--body); max-width: 19em; }
+}
+
 @media (min-width: 80em) {
-  .behind img { aspect-ratio: 8 / 9; object-fit: cover; object-position: 50% 20%; } /* as tall as the list of mares beside it */
+  /* The mares down one side; the trophy and Joan's words down the other, both ending on one line. */
+  .behind { grid-template-rows: auto 1fr; row-gap: 2rem; }
+  .behind > div { grid-row: span 2; }
+  .behind figure { position: static; }
+  .favorite { grid-column: 2; align-self: end; margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .links, .links::before, .links .home { transition: opacity 0.2s, visibility 0.2s, transform 0.2s; }
 }

@@ -3,7 +3,7 @@
   "redirects": [
     { "source": "/horses.html", "destination": "/#horses", "permanent": true },
     { "source": "/about.html", "destination": "/#story", "permanent": true },
-    { "source": "/news.html", "destination": "/#now", "permanent": true },
+    { "source": "/news.html", "destination": "/#news", "permanent": true },
     { "source": "/contact.html", "destination": "/#contact", "permanent": true }
   ]
 }
