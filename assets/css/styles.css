@@ -125,6 +125,7 @@ nav a:hover { text-decoration-color: var(--accent); }
 .roll p + p { margin-top: 0.5rem; }
 .prose p, .opening p { text-wrap: pretty; }
 .tier { margin-top: calc(var(--section) * 0.75); font-size: var(--title); }
+.trophy { margin-top: calc(var(--section) * 0.75); }
 .mares { gap: 2rem; margin-top: 2rem; }
 .mares h4 { font-size: var(--large); }
 .more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; margin-top: 1.5rem; }
@@ -169,6 +170,7 @@ nav a:hover { text-decoration-color: var(--accent); }
 @media (max-width: 39.99em) {
   .top { flex-direction: column; }
   .opening { --below: 25.5rem; }
+  .trophy { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); } /* edge to edge, so the plate can be read */
   .opening picture { display: block; margin-inline: calc(-1 * var(--gutter)); }
   .opening img { aspect-ratio: 1; max-height: max(14rem, 100svh - var(--below)); object-position: 50% 30%; }
 }
@@ -176,7 +178,7 @@ nav a:hover { text-decoration-color: var(--accent); }
 @media (min-width: 40em) {
   .pair, .now, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more { row-gap: 2rem; }
-  .foal { width: 24rem; }
+  .foal, .trophy { width: 24rem; }
 }
 
 @media (min-width: 64em) {
@@ -188,8 +190,14 @@ nav a:hover { text-decoration-color: var(--accent); }
   .opening { --below: 21rem; }
   .opening p { margin-top: 0; }
 
+  /* The trophy sits in the honors column, with the mares stacked beside it. */
+  .proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
+  .trophy { grid-column: 2; grid-row: 1; width: 100%; }
+
   .roll li p { grid-column: 2; }
   .roll li > :first-child + p { margin-top: 0; }
+  .mares li { display: block; }
+  .mares li > :first-child + p { margin-top: 0.75rem; }
 
   .quote { grid-column: 1 / -1; margin-top: 4rem; }
   .foal { width: 30rem; margin-top: 4rem; }
