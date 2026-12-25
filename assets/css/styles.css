@@ -209,7 +209,7 @@ nav {
 .raised { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.5rem; margin-top: var(--section); }
 .raised img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .raised figure:last-child { grid-column: 1 / -1; }
-.raised figure:last-child img { aspect-ratio: auto; }
+.raised figure:last-child img { aspect-ratio: 1073 / 732; } /* the whole photo, its space held before it loads */
 
 /* Story */
 .story { padding-top: var(--section); }
