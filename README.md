@@ -25,7 +25,7 @@ Every horse in the first three lists is written the same way. The note at `HORSE
 
 - Name a horse in a caption or alt text only when someone who knows has confirmed it. Notes in `index.html` mark the photos nobody has confirmed.
 - A photo credit goes at the end of the caption: `Photo: Chelsea Durand.`
-- Phones leave out the second photo at the end of the horses, to keep the page short.
+- The three photos at the end of the horses show three different horses, so don't write as if one is growing up. The horse posed for its sale shows whole, with the photographer's mark.
 
 **Add an article:** in `index.html`, find `NEWS`. Copy a whole `<li>` block and change the address, the headline, and the source and year under it. Newest first, headlines in sentence case.
 

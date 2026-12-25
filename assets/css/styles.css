@@ -205,7 +205,11 @@ nav {
 .who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .who .badge { margin-block: -0.25rem; } /* never pushes a name out of line with its neighbor */
 
-.horses .pair { margin-top: var(--section); }
+/* The end of the horses: two small foals over the horse posed for its sale, then all three in a row. */
+.raised { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.5rem; margin-top: var(--section); }
+.raised img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.raised figure:last-child { grid-column: 1 / -1; }
+.raised figure:last-child img { aspect-ratio: auto; }
 
 /* Story */
 .story { padding-top: var(--section); }
@@ -254,9 +258,9 @@ nav {
   .opening { margin-bottom: 2.5rem; }
   .opening img { --names: 25.5rem; --champions: 37rem; aspect-ratio: 1; object-position: 50% 30%; }
 
-  .horses .pair img:last-child { display: none; } /* one foal is enough at the end of a long page */
-
   /* Every photo runs edge to edge. */
+  .raised { margin-inline: calc(-1 * var(--gutter)); }
+  .raised figcaption { padding-inline: var(--gutter); }
   .opening img, .winners img, .behind img, .pair img, .company img, .now img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
 }
 
@@ -270,6 +274,10 @@ nav {
 @container (max-width: 14.49em) { .floating .links { transform: none; } }
 
 @media (min-width: 40em) {
+  .raised { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .raised figure:last-child { grid-column: auto; }
+  .raised figure:last-child img { aspect-ratio: 4 / 3; object-position: 0 50%; }
+
   /* Two columns, the same two everywhere. */
   .winners, .mares, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
   .story > h2, .photos, .quote, .now > h2, .contact > h2 { grid-column: 1 / -1; }
@@ -292,7 +300,7 @@ nav {
 }
 
 @media (min-width: 64em) {
-  .winners { column-gap: 2rem; }
+  .winners, .raised { column-gap: 2rem; }
   .opening, .champions li, .behind, .more, .pair, .story, .now, .news ul, .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 2rem; }
   .opening picture { grid-column: 1 / -1; }
   .opening h1, .opening p { align-self: last baseline; } /* the names end on the headline's baseline */
