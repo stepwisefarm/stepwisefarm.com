@@ -233,7 +233,7 @@ nav a:hover { text-decoration-color: var(--accent); }
     display: table;
     margin-bottom: calc(0.359em - 0.5lh);
   }
-  .now li:first-child h3:first-child::before { margin-bottom: -0.191em; } /* the same sum at this line height; Safari borrows the paragraph's line height here. The second :first-child lets it outrank the list above. */
+  .now li:first-child h3:first-child::before { margin-bottom: -0.191em; } /* the same sum at this line height; Safari borrows the paragraph's line height here. The second :first-child ties it with the list above, so coming later wins. */
 
   .opening img { --names: 19rem; --champions: 27.5rem; max-height: max(16rem, min(26rem, 100svh - var(--names)), 100svh - var(--champions)); }
   .opening h1, .opening p { margin-top: 2.75rem; }
